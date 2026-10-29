@@ -15,6 +15,7 @@
 
 import os
 import unittest
+from unittest.mock import patch
 
 from blockdiag.command import BlockdiagApp
 from tests.utils import TemporaryDirectory
@@ -72,5 +73,50 @@ class TestBlockdiagApp(unittest.TestCase):
             from blockdiag import plugins
             self.assertTrue(loaded_plugins)  # check plugins were loaded
             self.assertFalse(plugins.loaded_plugins)  # and unloaded finally
+        finally:
+            tmpdir.clean()
+
+    def test_app_does_not_read_external_images_when_disabled(self):
+        testdir = os.path.dirname(__file__)
+        opened = []
+
+        def urlopen(url, *args, **kwargs):
+            opened.append(url)
+            raise IOError
+
+        for diagram in ('background_url_image.diag',
+                        'background_url_local.diag',
+                        'node_icon.diag'):
+            diagpath = os.path.join(testdir, 'diagrams', diagram)
+            try:
+                tmpdir = TemporaryDirectory()
+                fd, tmpfile = tmpdir.mkstemp()
+                os.close(fd)
+
+                args = ['-T', 'SVG', '--no-external-images',
+                        '-o', tmpfile, diagpath]
+                with patch('urllib.request.urlopen', urlopen):
+                    self.assertEqual(0, BlockdiagApp().run(args))
+
+                self.assertEqual([], opened)
+                with open(tmpfile) as svg:
+                    self.assertNotIn('<image', svg.read())
+            finally:
+                tmpdir.clean()
+
+    def test_app_reads_external_images_by_default(self):
+        testdir = os.path.dirname(__file__)
+        diagpath = os.path.join(testdir, 'diagrams',
+                                'background_url_local.diag')
+        try:
+            tmpdir = TemporaryDirectory()
+            fd, tmpfile = tmpdir.mkstemp()
+            os.close(fd)
+
+            args = ['-T', 'SVG', '-o', tmpfile, diagpath]
+            self.assertEqual(0, BlockdiagApp().run(args))
+
+            with open(tmpfile) as svg:
+                self.assertIn('<image', svg.read())
         finally:
             tmpdir.clean()

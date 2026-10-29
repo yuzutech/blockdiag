@@ -202,13 +202,18 @@ class DiagramNode(Element):
             raise AttributeError(msg)
 
     def set_icon(self, value):
-        if urlutil.isurl(value) or os.path.isfile(value):
+        if not images.external_images:
+            warning("external images are disabled, ignoring icon: %s", value)
+        elif urlutil.isurl(value) or os.path.isfile(value):
             self.icon = value
         else:
             warning("icon image not found: %s", value)
 
     def set_background(self, value):
-        if urlutil.isurl(value) or os.path.isfile(value):
+        if not images.external_images:
+            warning("external images are disabled, ignoring background: %s",
+                    value)
+        elif urlutil.isurl(value) or os.path.isfile(value):
             self.background = value
         else:
             warning("background image not found: %s", value)

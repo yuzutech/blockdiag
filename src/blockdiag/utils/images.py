@@ -26,6 +26,8 @@ from blockdiag.utils import urlutil
 from blockdiag.utils.logging import warning
 
 urlopen_cache = {}
+# when False, images named by a diagram (URLs and local files) are never read
+external_images = True
 
 
 def urlopen(url, *args, **kwargs):
@@ -111,6 +113,9 @@ def pillow_open(url, stream):
 def open(url, mode='Pillow'):
     if hasattr(url, 'read') or isinstance(url, Image.Image):
         stream = url
+    elif not external_images:
+        warning("external images are disabled: %s", url)
+        raise IOError
     elif not urlutil.isurl(url):
         stream = io.open(url, 'rb')
     else:
@@ -140,6 +145,8 @@ def open(url, mode='Pillow'):
 
 
 def cleanup():
+    global external_images
+    external_images = True
     for url in list(urlopen_cache.keys()):
         path = urlopen_cache.pop(url)
         try:
@@ -149,4 +156,6 @@ def cleanup():
 
 
 def setup(app):
+    global external_images
+    external_images = getattr(app.options, 'external_images', True)
     app.register_cleanup_handler(cleanup)

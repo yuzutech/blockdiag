@@ -168,6 +168,10 @@ class Options(object):
                      help='Size of diagram (ex. 320x240)')
         p.add_option('-T', dest='type', default='PNG',
                      help='Output diagram as TYPE format')
+        p.add_option('--no-external-images', dest='external_images',
+                     default=True, action='store_false',
+                     help='do not read the icon and background images '
+                          'named by the diagram (URLs and local files)')
         p.add_option('--nodoctype', action='store_true',
                      help='Do not output doctype definition tags (SVG only)')
 
