@@ -7,6 +7,40 @@ Changelog
 
   - Fix #25: PNG output clips the bottom of text (descenders and lower strokes missing)
 
+3.4.3 (2026-11-09)
+------------------
+* Add ``--no-external-images`` option: ignore the ``icon`` and ``background`` images a diagram names (URLs and local files) instead of reading them
+
+3.4.2 (2026-06-17)
+------------------
+* Fix native image cache key collision between the AMD64 and ARM64 builds
+
+3.4.1 (2026-06-17)
+------------------
+* Install fonts when building the native binary
+* Fix a typo in the font error message
+
+3.4.0 (2026-06-17)
+------------------
+* Remove legacy (python2) StringIO import (#19)
+* Fix native binary failing to load the imagedraw png/svg/pdf modules (#24)
+
+3.3.0 (2024-07-04)
+------------------
+* Move tests to the root directory (#15)
+* Remove obsolete use of pkg_resources (#12)
+* Replace unsupported build-base directive (#13)
+* Fix ``python -m build`` failure (#14)
+* Remove useless exclude declaration in MANIFEST.in (#16)
+* Add tox envs for python3.12 and pillow10 (#17)
+
+3.2.0 (2024-06-30)
+------------------
+* Fix base64 encoding (#8)
+* Do not call ``ImageFont.truetype`` with a font size of 0 (#10)
+* Remove legacy urlparse import (#11)
+* Support Pillow 10 (#9)
+
 3.1.0 (2023-08-14)
 ------------------
 * Allow to write result to stdout
