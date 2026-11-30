@@ -38,6 +38,14 @@ pdf = [
 rst = [
     "docutils",
 ]
+docs = [
+    "sphinx",
+    "furo",
+    # the documentation renders a diagram of each type
+    "seqdiag",
+    "nwdiag",
+    "actdiag",
+]
 testing = [
     "pytest",
     "ruff",
@@ -47,7 +55,7 @@ testing = [
 
 [project.urls]
 Homepage = "https://github.com/yuzutech/blockdiag"
-Documentation = "http://blockdiag.com/"
+Documentation = "https://yuzutech.github.io/blockdiag/"
 Download = "https://github.com/yuzutech/blockdiag/releases"
 "Issue tracker" = "https://github.com/yuzutech/blockdiag/issues"
 
@@ -106,3 +114,4 @@ explicit-preview-rules = true
 [tool.ruff.lint.per-file-ignores]
 # the copyright notice is only expected in the package and its tests
 ".github/**" = ["CPY001"]
+"docs/**" = ["CPY001"]
