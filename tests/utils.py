@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,13 +11,13 @@
 #  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
-from __future__ import print_function
 
 import functools
 import os
 import re
 import sys
 import unittest
+from io import StringIO
 from shutil import rmtree
 from tempfile import mkdtemp, mkstemp
 
@@ -26,8 +25,6 @@ import pytest
 
 from blockdiag.builder import ScreenNodeBuilder
 from blockdiag.parser import parse_file
-
-from io import StringIO
 
 
 def supported_pil():
@@ -84,7 +81,7 @@ def capture_stderr(func):
 stderr_wrapper = capture_stderr   # FIXME: deprecated
 
 
-class TemporaryDirectory(object):
+class TemporaryDirectory:
     def __init__(self, suffix='', prefix='tmp', dir=None):
         self.name = mkdtemp(suffix, prefix, dir)
 
@@ -112,7 +109,7 @@ class BuilderTestCase(unittest.TestCase):
         if name.startswith('assertNode'):
             def asserter(diagram, attributes):
                 attr_name = name.replace('assertNode', '').lower()
-                print("[node.%s]" % attr_name)
+                print(f"[node.{attr_name}]")
                 for node in (n for n in diagram.nodes if n.drawable):
                     print(node)
                     excepted = attributes[node.id]
@@ -122,7 +119,7 @@ class BuilderTestCase(unittest.TestCase):
         elif name.startswith('assertEdge'):
             def asserter(diagram, attributes):
                 attr_name = name.replace('assertEdge', '').lower()
-                print("[edge.%s]" % attr_name)
+                print(f"[edge.{attr_name}]")
                 for edge in diagram.edges:
                     print(edge)
                     expected = attributes[(edge.node1.id, edge.node2.id)]
@@ -130,4 +127,4 @@ class BuilderTestCase(unittest.TestCase):
 
             return asserter
         else:
-            return getattr(super(BuilderTestCase, self), name)
+            return getattr(super(), name)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,12 +11,10 @@
 #  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
-from __future__ import print_function
 
 import unittest
 
-from blockdiag.parser import (Diagram, Edge, Group, Node, ParseException,
-                              Statements, parse_string)
+from blockdiag.parser import Diagram, Edge, Group, Node, ParseException, Statements, parse_string
 
 
 class TestParser(unittest.TestCase):

@@ -22,10 +22,10 @@ CHANGES = ROOT / 'CHANGES.rst'
 def set_version(version):
     source = INIT.read_text(encoding='utf-8')
     source, count = re.subn(r"^__version__ = '[^']*'$",
-                            "__version__ = '%s'" % version,
+                            f"__version__ = '{version}'",
                             source, flags=re.MULTILINE)
     if count != 1:
-        sys.exit('Unable to find __version__ in %s' % INIT)
+        sys.exit(f'Unable to find __version__ in {INIT}')
     INIT.write_text(source, encoding='utf-8')
 
 
@@ -46,18 +46,17 @@ def release_notes(version):
     if start is None:
         start = find(lambda title: title.split(' ')[0] == version)
         if start is None:
-            sys.exit('Unable to find a section "%s (...)" or "Unreleased" '
-                     'in %s' % (version, CHANGES.name))
+            sys.exit(f'Unable to find a section "{version} (...)" or "Unreleased" '
+                     f'in {CHANGES.name}')
     else:
-        title = '%s (%s)' % (version, datetime.date.today().isoformat())
+        title = f'{version} ({datetime.date.today().isoformat()})'
         lines[start:start + 2] = [title, '-' * len(title)]
         CHANGES.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
     end = next((i for i in titles if i > start), len(lines))
     notes = '\n'.join(lines[start + 2:end]).strip()
     if not notes:
-        sys.exit('The section of the version %s is empty in %s' %
-                 (version, CHANGES.name))
+        sys.exit(f'The section of the version {version} is empty in {CHANGES.name}')
     return notes
 
 
@@ -66,7 +65,7 @@ def main():
         sys.exit(__doc__)
     version, notes_file = sys.argv[1:]
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
-        sys.exit('Invalid version: %s (expected X.Y.Z)' % version)
+        sys.exit(f'Invalid version: {version} (expected X.Y.Z)')
 
     notes = release_notes(version)
     set_version(version)

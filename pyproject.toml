@@ -102,3 +102,7 @@ select = ["E", "W", "F", "I", "UP", "CPY001"]
 # CPY001 is a preview rule: enable it without enabling the other preview rules
 preview = true
 explicit-preview-rules = true
+
+[tool.ruff.lint.per-file-ignores]
+# the copyright notice is only expected in the package and its tests
+".github/**" = ["CPY001"]

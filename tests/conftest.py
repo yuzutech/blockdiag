@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,7 +52,7 @@ def image_server():
     thread.start()
     host, port = server.server_address
     try:
-        yield 'http://%s:%d' % (host, port)
+        yield f'http://{host}:{port}'
     finally:
         server.shutdown()
 
@@ -75,7 +74,7 @@ def redirect_remote_images(monkeypatch, image_server):
         target = url.full_url if hasattr(url, 'full_url') else url
         ext = os.path.splitext(urllib.parse.urlparse(target).path)[1].lower()
         name = REMOTE_FIXTURES.get(ext, DEFAULT_FIXTURE)
-        return real_urlopen('%s/%s' % (image_server, name), *args, **kwargs)
+        return real_urlopen(f'{image_server}/{name}', *args, **kwargs)
 
     monkeypatch.setattr(urllib.request, 'urlopen', fake_urlopen)
     yield
