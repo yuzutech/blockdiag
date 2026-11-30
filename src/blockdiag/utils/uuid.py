@@ -12,13 +12,8 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-try:
-    from uuid import uuid1
-    uuid = uuid1
-except ImportError:
-    from random import random
-    uuid = random
+from uuid import uuid1
 
 
 def generate():
-    return str(uuid())
+    return str(uuid1())

@@ -325,7 +325,8 @@ class SVGImageDraw(SVGImageDrawElement):
         image = self.svg.to_xml()
 
         if self.filename:
-            open(self.filename, 'wb').write(image.encode('utf-8'))
+            with open(self.filename, 'wb') as fd:
+                fd.write(image.encode('utf-8'))
 
         return image
 

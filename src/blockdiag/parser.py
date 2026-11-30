@@ -264,5 +264,7 @@ def parse_string(string):
 
 
 def parse_file(path):
-    code = open(path, encoding='utf-8-sig').read()
+    with open(path, encoding='utf-8-sig') as fd:
+        code = fd.read()
+
     return parse_string(code)
