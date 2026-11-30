@@ -17,6 +17,5 @@ from configparser import ConfigParser
 
 class ConfigParser(ConfigParser):
     def read(self, path):
-        fd = open(path, encoding='utf-8-sig')
-        self.read_file(fd)
-        fd.close()
+        with open(path, encoding='utf-8-sig') as fd:
+            self.read_file(fd)

@@ -12,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import codecs
 import importlib
 import os
 import re
@@ -82,8 +81,9 @@ class Application:
             if self.code.startswith('\ufeff'):  # strip BOM
                 self.code = self.code[1:]
         else:
-            fp = codecs.open(self.options.input, 'r', 'utf-8-sig')
-            self.code = fp.read()
+            # newline='': keep the line endings of the file, as codecs.open() did
+            with open(self.options.input, encoding='utf-8-sig', newline='') as fp:
+                self.code = fp.read()
 
         return self.module.parser.parse_string(self.code)
 

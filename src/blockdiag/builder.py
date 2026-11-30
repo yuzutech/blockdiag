@@ -12,11 +12,12 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
+from functools import cmp_to_key
+
 from blockdiag import parser
 from blockdiag.elements import Diagram, DiagramEdge, DiagramNode, NodeGroup
 from blockdiag.plugins import fire_node_event
 from blockdiag.utils import XY, unquote
-from blockdiag.utils.compat import cmp_to_key
 
 
 class DiagramTreeBuilder:

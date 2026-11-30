@@ -100,11 +100,8 @@ class BlockdiagDirectiveBase(rst.Directive):
 
             try:
                 filename = self.source_filename(self.arguments[0])
-                fp = open(filename, encoding='utf-8-sig')
-                try:
+                with open(filename, encoding='utf-8-sig') as fp:
                     dotcode = fp.read()
-                finally:
-                    fp.close()
             except OSError:
                 msg = f'External {self.name} file {filename!r} not found or reading it failed'
                 return [document.reporter.warning(msg, line=self.lineno)]

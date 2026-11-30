@@ -35,7 +35,8 @@ def urlopen(url, *args, **kwargs):
 
     if url not in urlopen_cache:
         with NamedTemporaryFile(delete=False) as tmpfile:
-            tmpfile.write(orig_urlopen(url, *args, **kwargs).read())
+            with orig_urlopen(url, *args, **kwargs) as response:
+                tmpfile.write(response.read())
             tmpfile.flush()
             urlopen_cache[url] = tmpfile.name
 
@@ -120,7 +121,8 @@ def open(url, mode='Pillow'):
     else:
         try:
             # wrap BytesIO for rewind stream
-            stream = io.BytesIO(urlopen(url).read())
+            with urlopen(url) as cached:
+                stream = io.BytesIO(cached.read())
         except Exception:
             warning("Could not retrieve: %s", url)
             raise OSError
