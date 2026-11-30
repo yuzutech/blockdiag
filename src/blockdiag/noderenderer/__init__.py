@@ -45,7 +45,7 @@ def get(shape):
         init_renderers()
 
     for path in searchpath:
-        name = "%s.%s" % (path, shape)
+        name = f"{path}.{shape}"
         if name in renderers:
             return renderers[name]
 

@@ -44,8 +44,7 @@ class FontInfo:
         self.style = family[3]
 
     def __repr__(self):
-        return ("<FontInfo familyname=%r size=%r>" %
-                (self.familyname, self.size))
+        return f"<FontInfo familyname={self.familyname!r} size={self.size!r}>"
 
     @property
     def familyname(self):
@@ -60,9 +59,9 @@ class FontInfo:
             generic_family = self.generic_family
 
         if self.weight == 'bold':
-            return "%s%s-%s" % (name, generic_family, self.weight)
+            return f"{name}{generic_family}-{self.weight}"
         else:
-            return "%s%s-%s" % (name, generic_family, self.style)
+            return f"{name}{generic_family}-{self.style}"
 
     def _parse(self, familyname):
         pattern = '^(?:(.*)-)?' + \
@@ -71,7 +70,7 @@ class FontInfo:
 
         match = re.search(pattern, familyname or '')
         if match is None:
-            msg = 'Unknown font family: %s' % familyname
+            msg = f'Unknown font family: {familyname}'
             raise AttributeError(msg)
 
         name = match.group(1) or ''
@@ -122,7 +121,7 @@ class FontMap:
         elif os.path.isfile(conffile):
             config.read(conffile)
         else:
-            msg = "fontmap file is not found: %s" % conffile
+            msg = f"fontmap file is not found: {conffile}"
             raise RuntimeError(msg)
 
         if config.has_section('fontmap'):

@@ -45,7 +45,8 @@ feGaussianBlur = svgclass('feGaussianBlur')
 
 def rgb(color):
     if isinstance(color, tuple):
-        color = 'rgb(%d,%d,%d)' % color
+        red, green, blue = color
+        color = f'rgb({int(red)},{int(green)},{int(blue)})'
 
     return color
 
@@ -70,7 +71,7 @@ def dasharray(pattern, thick):
     elif pattern == 'dashed':
         value = 4 * thick
     elif pattern == 'none':
-        value = "%d %d" % (0, 65535 * thick)
+        value = f"0 {int(65535 * thick)}"
     elif re.search(r'^\d+(,\d+)*$', pattern or ""):
         lengths = [int(n) * thick for n in pattern.split(",")]
         value = " ".join(str(n) for n in lengths)
@@ -180,8 +181,8 @@ class SVGImageDrawElement(_base.ImageDraw):
             _box = Box(box[0], box[1],
                        box[0] + box.width, box[1] + box.height)
 
-        rotate = "rotate(%d,%d,%d)" % (angle, _box[0], _box[1])
-        group = g(transform="%s" % rotate)
+        rotate = f"rotate({int(angle)},{int(_box[0])},{int(_box[1])})"
+        group = g(transform=rotate)
         self.svg.addElement(group)
 
         elem = SVGImageDrawElement(group, self)
