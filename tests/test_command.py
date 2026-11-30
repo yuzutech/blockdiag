@@ -104,6 +104,23 @@ class TestBlockdiagApp(unittest.TestCase):
             finally:
                 tmpdir.clean()
 
+    def test_app_reads_node_icons(self):
+        testdir = os.path.dirname(__file__)
+        diagpath = os.path.join(testdir, 'diagrams', 'node_icon.diag')
+        try:
+            tmpdir = TemporaryDirectory()
+            fd, tmpfile = tmpdir.mkstemp()
+            os.close(fd)
+
+            args = ['-T', 'SVG', '-o', tmpfile, diagpath]
+            self.assertEqual(0, BlockdiagApp().run(args))
+
+            # one icon read from a local file, one from an URL
+            with open(tmpfile) as svg:
+                self.assertEqual(2, svg.read().count('<image'))
+        finally:
+            tmpdir.clean()
+
     def test_app_reads_external_images_by_default(self):
         testdir = os.path.dirname(__file__)
         diagpath = os.path.join(testdir, 'diagrams',
