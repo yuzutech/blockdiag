@@ -26,7 +26,7 @@ def load(plugins, diagram, **kwargs):
     for name in plugins:
         if name in loaded_plugins:
             warning('plugin "%s" is already loaded. ignored.', name)
-            return
+            continue
 
         for ep in metadata.entry_points(group='blockdiag_plugins', name=name):
             module = ep.load()
