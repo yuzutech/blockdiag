@@ -29,20 +29,6 @@ from blockdiag.utils import XY, Box, Size, images
 from blockdiag.utils.fontmap import FontMap, parse_fontpath
 from blockdiag.utils.myitertools import istep, stepslice
 
-# to support pillow < 9.1.0
-if not hasattr(Image, 'Resampling'):
-    from enum import IntEnum
-
-    class Resampling(IntEnum):
-        NEAREST = 0
-        BOX = 4
-        BILINEAR = 2
-        HAMMING = 5
-        BICUBIC = 3
-        LANCZOS = 1
-
-    Image.Resampling = Resampling
-
 
 def point_pairs(xylist):
     iterable = iter(xylist)
@@ -289,21 +275,15 @@ class ImageDrawExBase(base.ImageDraw):
     def textlinesize(self, string, font):
         ttfont = ttfont_for(font)
         if ttfont is None:
-            if hasattr(self.draw, 'textbbox'):
-                left, top, right, bottom = self.draw.textbbox((0, 0), string)
-                size = (right - left, bottom - top)
-            else:
-                size = self.draw.textsize(string, font=None)
+            left, top, right, bottom = self.draw.textbbox((0, 0), string)
+            size = (right - left, bottom - top)
 
             font_ratio = font.size * 1.0 / FontMap.BASE_FONTSIZE
             size = Size(int(size[0] * font_ratio),
                         int(size[1] * font_ratio))
         else:
-            if hasattr(ttfont, 'getbbox'):
-                left, top, right, bottom = ttfont.getbbox(string)
-                size = Size(right - left, bottom - top)
-            else:
-                size = Size(*ttfont.getsize(string))
+            left, top, right, bottom = ttfont.getbbox(string)
+            size = Size(right - left, bottom - top)
 
         return size
 
@@ -315,12 +295,8 @@ class ImageDrawExBase(base.ImageDraw):
             if self.scale_ratio == 1 and font.size == FontMap.BASE_FONTSIZE:
                 self.draw.text(xy, string, fill=fill)
             else:
-                if hasattr(self.draw, 'textbbox'):
-                    left, top, right, bottom = self.draw.textbbox((0, 0), string)
-                    size = (right - left, bottom - top)
-                else:
-                    left, top = 0, 0
-                    size = self.draw.textsize(string)
+                left, top, right, bottom = self.draw.textbbox((0, 0), string)
+                size = (right - left, bottom - top)
                 image = Image.new('RGBA', size)
                 draw = ImageDraw.Draw(image)
                 draw.text((-left, -top), string, fill=fill)
@@ -331,12 +307,8 @@ class ImageDrawExBase(base.ImageDraw):
                 text_image = image.resize(basesize, Image.Resampling.LANCZOS)
                 self.paste(text_image, xy, text_image)
         else:
-            if hasattr(ttfont, 'getbbox'):
-                left, top, right, bottom = ttfont.getbbox(string)
-                size = (right - left, bottom - top)
-            else:
-                left, top = 0, 0
-                size = ttfont.getsize(string)
+            left, top, right, bottom = ttfont.getbbox(string)
+            size = (right - left, bottom - top)
 
             # Generate mask to support BDF(bitmap font)
             # getbbox() returns the ink box relative to the drawing origin,
