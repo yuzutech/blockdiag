@@ -43,3 +43,15 @@ jobs:
         env:
           TOXENV: ${{ matrix.toxenv }}
         run: tox -- -v
+
+  # The native binaries are built in yuzutech/kroki once a version is released:
+  # check that the current sources still compile with Nuitka and that the binary works,
+  # using the same Dockerfile (its "source" stage is replaced with this checkout).
+  native-image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and test the native binary
+        run: |
+          docker buildx build --target test --build-context source=. \
+            "https://github.com/yuzutech/kroki.git#main:tools/blockdiag"
