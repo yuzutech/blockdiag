@@ -3,7 +3,7 @@ Changelog
 
 Unreleased
 ----------
-* Drop python3.8 and python3.9 support
+* Drop Python 3.12 and older support: Python 3.13, 3.14 and 3.15 are supported
 * Drop Pillow 11 and older support (the current and the previous major versions are supported)
 * Drop the dependency on setuptools, which is no longer used at runtime
 * Fix a bug
