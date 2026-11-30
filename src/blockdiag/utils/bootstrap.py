@@ -61,7 +61,7 @@ class Application:
             if self.options and self.options.debug:
                 traceback.print_exc()
             else:
-                error("%s" % e)
+                error("%s", e)
             return -1
         finally:
             self.cleanup()
@@ -120,7 +120,7 @@ class Application:
             try:
                 handler()
             except Exception as exc:
-                error("%s" % exc)
+                error("%s", exc)
             finally:
                 self.cleanup_handlers.remove(handler)
 
@@ -141,7 +141,7 @@ class Options:
         return self.options
 
     def build_parser(self):
-        version = "%%prog %s" % self.module.__version__
+        version = f"%prog {self.module.__version__}"
         usage = "usage: %prog [options] infile"
         self.parser = p = OptionParser(usage=usage, version=version)
         p.add_option('-a', '--antialias', action='store_true',
@@ -191,14 +191,14 @@ class Options:
                 self.options.output = None
             else:
                 basename = os.path.splitext(self.options.input)[0]
-                ext = '.%s' % self.options.type.lower()
+                ext = f'.{self.options.type.lower()}'
                 self.options.output = basename + ext
 
         self.options.type = self.options.type.upper()
         try:
             imagedraw.create(self.options.type, None, debug=self.options.debug)
         except Exception:
-            msg = "unknown format: %s" % self.options.type
+            msg = f"unknown format: {self.options.type}"
             raise RuntimeError(msg)
 
         if self.options.size:
@@ -229,11 +229,11 @@ class Options:
             raise RuntimeError(msg)
 
         if self.options.config and not os.path.isfile(self.options.config):
-            msg = "config file is not found: %s" % self.options.config
+            msg = f"config file is not found: {self.options.config}"
             raise RuntimeError(msg)
 
         if self.options.fontmap and not os.path.isfile(self.options.fontmap):
-            msg = "fontmap file is not found: %s" % self.options.fontmap
+            msg = f"fontmap file is not found: {self.options.fontmap}"
             raise RuntimeError(msg)
 
         if self.options.module:
@@ -250,9 +250,9 @@ class Options:
         if self.options.config:
             configpath = self.options.config
         elif os.environ.get('HOME'):
-            configpath = '%s/.blockdiagrc' % os.environ.get('HOME')
+            configpath = f"{os.environ.get('HOME')}/.blockdiagrc"
         elif os.environ.get('USERPROFILE'):
-            configpath = '%s/.blockdiagrc' % os.environ.get('USERPROFILE')
+            configpath = f"{os.environ.get('USERPROFILE')}/.blockdiagrc"
         else:
             configpath = ''
 
@@ -306,7 +306,7 @@ def detectfont(options):
                 fontpath = path
                 break
         else:
-            msg = 'fontfile is not found: %s' % options.font
+            msg = f'fontfile is not found: {options.font}'
             raise RuntimeError(msg)
 
     if fontpath is None:

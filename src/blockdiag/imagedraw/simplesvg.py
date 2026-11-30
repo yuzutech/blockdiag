@@ -27,7 +27,8 @@ def _escape(s):
 
 
 def _quote(s):
-    return '"%s"' % _escape(s).replace('"', "&quot;")
+    escaped = _escape(s).replace('"', "&quot;")
+    return f'"{escaped}"'
 
 
 class base:
@@ -39,7 +40,7 @@ class base:
             self.add_attribute(key, value)
 
     def add_attribute(self, key, value):
-        setter = 'set_%s' % key
+        setter = f'set_{key}'
         if hasattr(self, setter):
             getattr(self, setter)(value)
         else:
@@ -56,26 +57,26 @@ class base:
         clsname = self.__class__.__name__
         indent = '  ' * level
 
-        io.write('%s<%s' % (indent, clsname))
+        io.write(f'{indent}<{clsname}')
         for key in sorted(self.attributes):
             value = self.attributes[key]
             if value is not None:
-                io.write(' %s=%s' % (_escape(key), _quote(value)))
+                io.write(f' {_escape(key)}={_quote(value)}')
 
         if self.elements == []:
             if self.text is not None:
-                io.write(">%s</%s>\n" % (_escape(self.text), clsname))
+                io.write(f">{_escape(self.text)}</{clsname}>\n")
             else:
                 io.write(" />\n")
         elif self.elements:
             if self.text is not None:
-                io.write(">%s\n" % (_escape(self.text),))
+                io.write(f">{_escape(self.text)}\n")
             else:
                 io.write(">\n")
 
             for e in self.elements:
                 e.to_xml(io, level + 1)
-            io.write('%s</%s>\n' % (indent, clsname))
+            io.write(f'{indent}</{clsname}>\n')
 
 
 class element(base):
@@ -94,7 +95,7 @@ class svg(base):
         if kwargs.get('noviewbox'):
             super().__init__(width=(width - x), height=(height - y))
         else:
-            viewbox = "%d %d %d %d" % (x, y, width, height)
+            viewbox = f"{int(x)} {int(y)} {int(width)} {int(height)}"
             super().__init__(viewBox=viewbox)
 
         self.nodoctype = kwargs.get('nodoctype', False)
@@ -106,7 +107,7 @@ class svg(base):
         if not self.nodoctype:
             url = "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"
             io.write("<?xml version='1.0' encoding='UTF-8'?>\n")
-            io.write('<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "%s">\n' % url)
+            io.write(f'<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "{url}">\n')
 
         super().to_xml(io)
 
@@ -145,7 +146,7 @@ class image(element):
 
 class polygon(base):
     def __init__(self, points, **kwargs):
-        xylist = " ".join('%d,%d' % pt for pt in points)
+        xylist = " ".join(f'{int(x)},{int(y)}' for x, y in points)
         super().__init__(points=xylist, **kwargs)
 
 
@@ -164,60 +165,58 @@ class pathdata:
         self.path.append('z')
 
     def move(self, x, y):
-        self.path.append('M %s %s' % (x, y))
+        self.path.append(f'M {x} {y}')
 
     def relmove(self, x, y):
-        self.path.append('m %s %s' % (x, y))
+        self.path.append(f'm {x} {y}')
 
     def line(self, x, y):
-        self.path.append('L %s %s' % (x, y))
+        self.path.append(f'L {x} {y}')
 
     def relline(self, x, y):
-        self.path.append('l %s %s' % (x, y))
+        self.path.append(f'l {x} {y}')
 
     def hline(self, x):
-        self.path.append('H%s' % (x,))
+        self.path.append(f'H{x}')
 
     def relhline(self, x):
-        self.path.append('h%s' % (x,))
+        self.path.append(f'h{x}')
 
     def vline(self, y):
-        self.path.append('V%s' % (y,))
+        self.path.append(f'V{y}')
 
     def relvline(self, y):
-        self.path.append('v%s' % (y,))
+        self.path.append(f'v{y}')
 
     def bezier(self, x1, y1, x2, y2, x, y):
-        self.path.append('C%s,%s %s,%s %s,%s' % (x1, y1, x2, y2, x, y))
+        self.path.append(f'C{x1},{y1} {x2},{y2} {x},{y}')
 
     def relbezier(self, x1, y1, x2, y2, x, y):
-        self.path.append('c%s,%s %s,%s %s,%s' % (x1, y1, x2, y2, x, y))
+        self.path.append(f'c{x1},{y1} {x2},{y2} {x},{y}')
 
     def smbezier(self, x2, y2, x, y):
-        self.path.append('S%s,%s %s,%s' % (x2, y2, x, y))
+        self.path.append(f'S{x2},{y2} {x},{y}')
 
     def relsmbezier(self, x2, y2, x, y):
-        self.path.append('s%s,%s %s,%s' % (x2, y2, x, y))
+        self.path.append(f's{x2},{y2} {x},{y}')
 
     def qbezier(self, x1, y1, x, y):
-        self.path.append('Q%s,%s %s,%s' % (x1, y1, x, y))
+        self.path.append(f'Q{x1},{y1} {x},{y}')
 
     def qrelbezier(self, x1, y1, x, y):
-        self.path.append('q%s,%s %s,%s' % (x1, y1, x, y))
+        self.path.append(f'q{x1},{y1} {x},{y}')
 
     def smqbezier(self, x, y):
-        self.path.append('T%s %s' % (x, y))
+        self.path.append(f'T{x} {y}')
 
     def relsmqbezier(self, x, y):
-        self.path.append('t%s %s' % (x, y))
+        self.path.append(f't{x} {y}')
 
     def ellarc(self, rx, ry, xrot, laf, sf, x, y):
-        self.path.append('A%s,%s %s %s %s %s %s' %
-                         (rx, ry, xrot, laf, sf, x, y))
+        self.path.append(f'A{rx},{ry} {xrot} {laf} {sf} {x} {y}')
 
     def relellarc(self, rx, ry, xrot, laf, sf, x, y):
-        self.path.append('a%s,%s %s %s %s %s %s' %
-                         (rx, ry, xrot, laf, sf, x, y))
+        self.path.append(f'a{rx},{ry} {xrot} {laf} {sf} {x} {y}')
 
     def __repr__(self):
         return ' '.join(self.path)

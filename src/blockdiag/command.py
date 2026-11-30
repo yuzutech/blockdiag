@@ -58,7 +58,7 @@ class BlockdiagApp(Application):
 
             basename = re.sub(r'\.svg$', '', self.options.output)
             for i, group in enumerate(DiagramBuilder.build(tree)):
-                outfile = '%s_%d.svg' % (basename, i + 1)
+                outfile = f'{basename}_{i + 1}.svg'
                 draw = DiagramDraw(self.options.type, group, outfile,
                                    fontmap=self.fontmap,
                                    antialias=self.options.antialias,

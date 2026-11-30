@@ -27,7 +27,7 @@ def init_imagedrawers(debug=False):
                 module.setup(module)
         except Exception as exc:
             if debug:
-                warning('Failed to load %s: %r' % (drawer.name, exc))
+                warning('Failed to load %s: %r', drawer.name, exc)
 
 
 def install_imagedrawer(ext, drawer):
@@ -42,7 +42,7 @@ def create(_format, filename, **kwargs):
     if _format in drawers:
         drawer = drawers[_format](filename, **kwargs)
     else:
-        msg = 'failed to load %s image driver' % _format
+        msg = f'failed to load {_format} image driver'
         raise RuntimeError(msg)
 
     if 'linejump' in kwargs.get('filters', []):

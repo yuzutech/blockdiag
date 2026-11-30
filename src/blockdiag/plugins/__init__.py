@@ -34,7 +34,7 @@ def load(plugins, diagram, **kwargs):
                 module.setup(module, diagram, **kwargs)
             break
         else:
-            msg = "unknown plugin: %s" % name
+            msg = f"unknown plugin: {name}"
             raise AttributeError(msg)
 
 

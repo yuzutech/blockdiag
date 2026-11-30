@@ -30,7 +30,7 @@ class blockdiag(nodes.General, nodes.Element):
         try:
             tree = self.processor.parser.parse_string(self['code'])
         except Exception:
-            code = '%s { %s }' % (self.name, self['code'])
+            code = f"{self.name} {{ {self['code']} }}"
             tree = self.processor.parser.parse_string(code)
             self['code'] = code  # replace if succeeded
 
@@ -47,7 +47,7 @@ class blockdiag(nodes.General, nodes.Element):
         hashseed = (self['code'] + str(options)).encode('utf-8')
         hashed = sha1(hashseed).hexdigest()
 
-        filename = "%s-%s.%s" % (self.name, hashed, options['format'].lower())
+        filename = f"{self.name}-{hashed}.{options['format'].lower()}"
         outputdir = options.get('outputdir')
         if outputdir:
             filename = os.path.join(outputdir, filename)

@@ -23,7 +23,7 @@ class AutoClass(plugins.NodeHandler):
             return True
 
         for name, klass in self.diagram.classes.items():
-            pattern = "_%s$" % re.escape(name)
+            pattern = f"_{re.escape(name)}$"
 
             if re.search(pattern, node.id):
                 node.label = re.sub(pattern, '', node.id)

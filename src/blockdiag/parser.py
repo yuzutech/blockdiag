@@ -256,7 +256,8 @@ def parse_string(string):
         tree = parse(tokenize(string))
         return sort_tree(tree)
     except LexerError as e:
-        message = "Got unexpected token at line %d column %d" % e.place
+        line, column = e.place
+        message = f"Got unexpected token at line {line} column {column}"
         raise ParseException(message)
     except Exception as e:
         raise ParseException(str(e))

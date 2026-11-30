@@ -94,8 +94,8 @@ class BlockdiagDirectiveBase(rst.Directive):
         if self.arguments:
             document = self.state.document
             if self.content:
-                msg = ('%s directive cannot have both content and '
-                       'a filename argument' % self.name)
+                msg = (f'{self.name} directive cannot have both content and '
+                       'a filename argument')
                 return [document.reporter.warning(msg, line=self.lineno)]
 
             try:
@@ -106,13 +106,12 @@ class BlockdiagDirectiveBase(rst.Directive):
                 finally:
                     fp.close()
             except OSError:
-                msg = 'External %s file %r not found or reading it failed' % \
-                      (self.name, filename)
+                msg = f'External {self.name} file {filename!r} not found or reading it failed'
                 return [document.reporter.warning(msg, line=self.lineno)]
         else:
             dotcode = '\n'.join(self.content).strip()
             if not dotcode:
-                msg = 'Ignoring "%s" directive without content.' % self.name
+                msg = f'Ignoring "{self.name}" directive without content.'
                 return [self.state_machine.reporter.warning(msg,
                                                             line=self.lineno)]
 
@@ -214,7 +213,7 @@ class BlockdiagDirective(BlockdiagDirectiveBase):
             try:
                 tree = self.processor.parser.parse_string(node['code'])
             except Exception:
-                code = '%s { %s }' % (self.name, node['code'])
+                code = f"{self.name} {{ {node['code']} }}"
                 tree = self.processor.parser.parse_string(code)
                 node['code'] = code  # replace if succeeded
 
@@ -293,7 +292,7 @@ class BlockdiagDirective(BlockdiagDirectiveBase):
 
             _format = self.global_options['format'].lower()
             outputdir = self.global_options['outputdir']
-            filename = "%s%s-%s.%s" % (self.name, prefix, hashed, _format)
+            filename = f"{self.name}{prefix}-{hashed}.{_format}"
             if outputdir:
                 filename = os.path.join(outputdir, filename)
 

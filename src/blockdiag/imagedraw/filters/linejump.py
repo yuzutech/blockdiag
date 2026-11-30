@@ -51,8 +51,7 @@ class LazyReceiver:
             if name in p.__dict__:
                 return p.__dict__[name]
 
-        raise AttributeError("%s instance has no attribute '%s'" %
-                             (self.target.__class__.__name__, name))
+        raise AttributeError(f"{self.target.__class__.__name__} instance has no attribute '{name}'")
 
     def _run(self):
         for name, args, kwargs in self.calls:

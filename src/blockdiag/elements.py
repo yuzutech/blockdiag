@@ -69,17 +69,17 @@ class Base:
                 klass = Diagram.classes[value]
                 self.set_attributes(klass.attrs)
             else:
-                msg = "Unknown class: %s" % value
+                msg = f"Unknown class: {value}"
                 raise AttributeError(msg)
-        elif hasattr(self, "set_%s" % name):
-            getattr(self, "set_%s" % name)(value)
+        elif hasattr(self, f"set_{name}"):
+            getattr(self, f"set_{name}")(value)
         elif name in self.int_attrs:
             setattr(self, name, int(value))
         elif hasattr(self, name) and not callable(getattr(self, name)):
             setattr(self, name, value)
         else:
             class_name = self.__class__.__name__
-            msg = "Unknown attribute: %s.%s" % (class_name, attr.name)
+            msg = f"Unknown attribute: {class_name}.{attr.name}"
             raise AttributeError(msg)
 
     def set_attributes(self, attrs):
@@ -91,7 +91,7 @@ class Base:
             self.style = value.lower()
         else:
             class_name = self.__class__.__name__
-            msg = "unknown %s style: %s" % (class_name, value)
+            msg = f"unknown {class_name} style: {value}"
             raise AttributeError(msg)
 
 
@@ -197,7 +197,7 @@ class DiagramNode(Element):
         if noderenderer.get(value):
             self.shape = value
         else:
-            msg = "unknown node shape: %s" % value
+            msg = f"unknown node shape: {value}"
             raise AttributeError(msg)
 
     def set_icon(self, value):
@@ -225,7 +225,7 @@ class DiagramNode(Element):
         if value in ('horizontal', 'vertical'):
             self.label_orientation = value
         else:
-            msg = "unknown label orientation: %s" % value
+            msg = f"unknown label orientation: {value}"
             raise AttributeError(msg)
 
     def to_desctable(self):
@@ -340,7 +340,7 @@ class NodeGroup(Element):
         if value in ('landscape', 'portrait'):
             self.orientation = value
         else:
-            msg = "unknown diagram orientation: %s" % value
+            msg = f"unknown diagram orientation: {value}"
             raise AttributeError(msg)
 
     def set_shape(self, value):
@@ -348,7 +348,7 @@ class NodeGroup(Element):
         if value in ('box', 'line'):
             self.shape = value
         else:
-            msg = "unknown group shape: %s" % value
+            msg = f"unknown group shape: {value}"
             raise AttributeError(msg)
 
 
@@ -472,7 +472,7 @@ class DiagramEdge(Base):
         elif value == '--':
             self.dir = 'none'
         else:
-            msg = "unknown edge dir: %s" % value
+            msg = f"unknown edge dir: {value}"
             raise AttributeError(msg)
 
     def set_color(self, color):
@@ -495,7 +495,7 @@ class DiagramEdge(Base):
             self.dir = 'both'
             self.hstyle = value
         else:
-            msg = "unknown edge hstyle: %s" % value
+            msg = f"unknown edge hstyle: {value}"
             raise AttributeError(msg)
 
     def set_folded(self, _):
@@ -537,7 +537,7 @@ class DiagramEdge(Base):
         return _dir
 
     def to_desctable(self):
-        label = "%s -> %s" % (self.node1.label, self.node2.label)
+        label = f"{self.node1.label} -> {self.node2.label}"
         return [label, self.description]
 
 
@@ -584,7 +584,7 @@ class Diagram(NodeGroup):
         if noderenderer.get(value):
             DiagramNode.set_default_shape(value)
         else:
-            msg = "unknown node shape: %s" % value
+            msg = f"unknown node shape: {value}"
             raise AttributeError(msg)
 
     def set_default_label_orientation(self, value):
@@ -592,7 +592,7 @@ class Diagram(NodeGroup):
         if value in ('horizontal', 'vertical'):
             DiagramNode.label_orientation = value
         else:
-            msg = "unknown label orientation: %s" % value
+            msg = f"unknown label orientation: {value}"
             raise AttributeError(msg)
 
     def set_default_text_color(self, color):
@@ -613,7 +613,7 @@ class Diagram(NodeGroup):
         if re.search(r'^(?:none|solid|dotted|dashed|\d+(,\d+)*)$', value, re.I):
             self._DiagramNode.set_default_style(value)
         else:
-            msg = "unknown node style: %s" % value
+            msg = f"unknown node style: {value}"
             raise AttributeError(msg)
 
     def set_default_line_color(self, color):
@@ -647,7 +647,7 @@ class Diagram(NodeGroup):
         if value in ('solid', 'blur', 'none'):
             self.shadow_style = value
         else:
-            msg = "unknown shadow style: %s" % value
+            msg = f"unknown shadow style: {value}"
             raise AttributeError(msg)
 
     def set_edge_layout(self, value):
@@ -657,7 +657,7 @@ class Diagram(NodeGroup):
 
             self.edge_layout = value
         else:
-            msg = "unknown edge layout: %s" % value
+            msg = f"unknown edge layout: {value}"
             raise AttributeError(msg)
 
     def set_fontsize(self, value):
