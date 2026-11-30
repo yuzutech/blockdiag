@@ -1,6 +1,12 @@
 Changelog
 =========
 
+3.4.4 (unreleased)
+------------------
+* Fix a bug
+
+  - Fix #25: PNG output clips the bottom of text (descenders and lower strokes missing)
+
 3.1.0 (2023-08-14)
 ------------------
 * Allow to write result to stdout
