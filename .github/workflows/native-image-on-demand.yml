@@ -2,6 +2,10 @@ name: Native Images On-Demand
 
 run-name: Native Images ${{ inputs.tag }} by @${{ github.actor }}
 
+# The native binaries are built and tested in yuzutech/kroki (see tools/blockdiag/Dockerfile),
+# and published as ghcr.io/yuzutech/kroki-builder-blockdiag:<version>.
+# This workflow only copies them from the image to the GitHub release,
+# so run it once the image of the given version is published.
 on:
   workflow_dispatch:
     inputs:
@@ -9,99 +13,29 @@ on:
         description: Tag name
         required: true
 
+permissions:
+  contents: write
+
 jobs:
-  native_images:
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-24.04
-            platform: linux-amd64
-          - os: ubuntu-24.04-arm
-            platform: linux-arm64
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: "refs/tags/${{ github.event.inputs.tag }}"
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v6
-        with:
-          python-version: 3.11
-      - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-ipafont-gothic ghostscript patchelf
-      - name: Install project dependencies
-        run: | 
-          pip install -U docutils tox nuitka
-          pip install .[pdf]
-          pip install seqdiag nwdiag actdiag
-      - name: Build single binary image
-        run: |
-          python3 -m nuitka --nofollow-import-to=*.tests \
-            --nofollow-import-to=reportlab.graphics.testshapes \
-            --include-package=actdiag \
-            --include-package=nwdiag \
-            --include-package=seqdiag \
-            --include-package=packetdiag \
-            --include-package=rackdiag \
-            --include-module=reportlab.pdfgen.canvas \
-            --include-package=blockdiag.imagedraw \
-            --include-package=blockdiag.plugins \
-            --include-package=blockdiag.utils \
-            --include-package=blockdiag.noderenderer \
-            --onefile src/blockdiag \
-            --output-filename=blockdiag-bundle-${PLATFORM}.bin
-        env:
-          PLATFORM: ${{ matrix.platform }}
-      - name: Smoke test
-        run: |
-          echo 'blockdiag { A -> B; }' | ./blockdiag-bundle-${PLATFORM}.bin -Tsvg - 
-          echo 'blockdiag { A -> B; }' | ./blockdiag-bundle-${PLATFORM}.bin -Tpng - 
-          echo 'blockdiag { A -> B; }' | ./blockdiag-bundle-${PLATFORM}.bin -Tpdf -
-          echo 'seqdiag { A -> B [label = "call"]; A <- B [label = "return"]; }' | ./blockdiag-bundle-${PLATFORM}.bin -Tsvg --module=seqdiag -
-          echo 'actdiag { write -> convert -> image; lane user { label = "User"; write [label = "Writing reST"]; image [label = "Get diagram IMAGE"]; }; lane actdiag { convert [label = "Convert reST to Image"]; } }' | ./blockdiag-bundle-${PLATFORM}.bin -Tsvg --module=actdiag -
-          echo 'packetdiag {  colwidth = 32;  node_height = 72;  0-15: Source Port;  16-31: Destination Port; }' | ./blockdiag-bundle-${PLATFORM}.bin -Tsvg --module=packetdiag -
-          echo 'nwdiag { network dmz { web01; web02; }; network internal { web01; web02; db01; } }' | ./blockdiag-bundle-${PLATFORM}.bin -Tsvg --module=nwdiag -
-          echo 'rackdiag { 8U; 1: UPS [2U]; 3: DB Server; 4: Web Server;  8: L3 Switch }' | ./blockdiag-bundle-${PLATFORM}.bin -Tsvg --module=rackdiag -
-        env:
-          PLATFORM: ${{ matrix.platform }}
-      - name: Cache native image
-        uses: actions/cache/save@v5
-        with:
-          path: "blockdiag-bundle-${{ matrix.platform }}.bin"
-          key: "native-image-${{ matrix.platform }}-${{ github.run_id }}"
-          enableCrossOsArchive: true
   upload:
-    needs: [ native_images ]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
     steps:
-      - name: Set release version
-        env:
-          REF: ${{ github.event.inputs.tag }}
+      - name: Extract the binaries from the image
         run: |
-          echo "release_version=${REF#v}" >> $GITHUB_ENV
-          echo "release_version=${REF#v}" >> $GITHUB_OUTPUT
-      - name: Checkout the repository
-        uses: actions/checkout@v6
-      - name: Restore Native-image-linux-amd64 cache
-        uses: actions/cache/restore@v5
-        with:
-          path: "blockdiag-bundle-linux-amd64.bin"
-          key: "native-image-linux-amd64-${{ github.run_id }}"
-          fail-on-cache-miss: true
-          enableCrossOsArchive: true
-      - name: Restore Native-image-linux-arm64 cache
-        uses: actions/cache/restore@v5
-        with:
-          path: "blockdiag-bundle-linux-arm64.bin"
-          key: "native-image-linux-arm64-${{ github.run_id }}"
-          fail-on-cache-miss: true
-          enableCrossOsArchive: true
-      - name: Create release
+          for arch in amd64 arm64; do
+            # the image only contains the binary, the command is never run
+            id=$(docker create --platform "linux/$arch" "ghcr.io/yuzutech/kroki-builder-blockdiag:${TAG#v}" /)
+            docker cp "$id:/usr/bin/blockdiag" "blockdiag-bundle-linux-$arch.bin"
+            docker rm "$id" > /dev/null
+          done
+          ls -l blockdiag-bundle-linux-*.bin
+      - name: Smoke test
+        run: echo 'blockdiag { A -> B; }' | ./blockdiag-bundle-linux-amd64.bin -Tsvg - | grep -q '<svg'
+      - name: Upload the binaries to the release
         run: |
-          gh release view "v$RELEASE_VERSION" || gh release create "v$RELEASE_VERSION"
-          gh release upload "v$RELEASE_VERSION" ./blockdiag-bundle-linux-amd64.bin ./blockdiag-bundle-linux-arm64.bin --clobber
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_VERSION: ${{ env.release_version }}
+          gh release view "$TAG" > /dev/null || gh release create "$TAG"
+          gh release upload "$TAG" blockdiag-bundle-linux-*.bin --clobber

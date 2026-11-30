@@ -19,6 +19,9 @@ Install
 
 `blockdiag` is available as a native binary on Linux AMD64 and ARM64 architecture: https://github.com/yuzutech/blockdiag/releases.
 
+The native binaries are built in the `Kroki <https://github.com/yuzutech/kroki/blob/main/tools/blockdiag/Dockerfile>`_ repository
+and attached to the release afterwards, so they might be missing for a short time after a new release.
+
 The native binary includes:
 
 * blockdiag
