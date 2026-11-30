@@ -4,8 +4,8 @@ run-name: Release ${{ inputs.version }} by @${{ github.actor }}
 
 # Set the version, create the tag and the GitHub release.
 # The release notes are taken from CHANGES.rst: before running this workflow,
-# describe the changes in an "Unreleased" or "<version> (unreleased)" section
-# (it will be renamed to "<version> (<date>)") or in a section named after the version.
+# describe the changes in an "Unreleased" section (it will be renamed to
+# "<version> (<date>)") or in a section named after the version.
 on:
   workflow_dispatch:
     inputs:

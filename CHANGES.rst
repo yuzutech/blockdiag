@@ -1,8 +1,8 @@
 Changelog
 =========
 
-3.4.4 (unreleased)
-------------------
+Unreleased
+----------
 * Fix a bug
 
   - Fix #25: PNG output clips the bottom of text (descenders and lower strokes missing)
