@@ -8,6 +8,10 @@ Unreleased
 * Fix a bug
 
   - Fix #25: PNG output clips the bottom of text (descenders and lower strokes missing)
+  - PNG output clips the right edge of text by one pixel with some fonts and platforms
+  - ``-o -`` writes to a file named ``-`` instead of the standard output
+  - ``--separate`` fails with an obscure error when the diagram is read from the standard input without ``-o``
+  - SVG output is not well-formed when the diagram contains control characters
 
 3.4.3 (2026-11-09)
 ------------------
