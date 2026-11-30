@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +30,7 @@ def _quote(s):
     return '"%s"' % _escape(s).replace('"', "&quot;")
 
 
-class base(object):
+class base:
     def __init__(self, *args, **kwargs):
         self.text = None
         self.elements = []
@@ -81,7 +80,7 @@ class base(object):
 
 class element(base):
     def __init__(self, x, y, width=None, height=None, *args, **kwargs):
-        super(element, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.attributes['x'] = x
         self.attributes['y'] = y
         if width is not None:
@@ -93,10 +92,10 @@ class element(base):
 class svg(base):
     def __init__(self, x, y, width, height, **kwargs):
         if kwargs.get('noviewbox'):
-            super(svg, self).__init__(width=(width - x), height=(height - y))
+            super().__init__(width=(width - x), height=(height - y))
         else:
             viewbox = "%d %d %d %d" % (x, y, width, height)
-            super(svg, self).__init__(viewBox=viewbox)
+            super().__init__(viewBox=viewbox)
 
         self.nodoctype = kwargs.get('nodoctype', False)
         self.add_attribute('xmlns', 'http://www.w3.org/2000/svg')
@@ -109,24 +108,24 @@ class svg(base):
             io.write("<?xml version='1.0' encoding='UTF-8'?>\n")
             io.write('<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "%s">\n' % url)
 
-        super(svg, self).to_xml(io)
+        super().to_xml(io)
 
         return io.getvalue()
 
 
 class title(base):
     def __init__(self, _title):
-        super(title, self).__init__(text=_title)
+        super().__init__(text=_title)
 
 
 class desc(base):
     def __init__(self, _title):
-        super(desc, self).__init__(text=_title)
+        super().__init__(text=_title)
 
 
 class text(element):
     def __init__(self, x, y, _text, **kwargs):
-        super(text, self).__init__(x, y, text=_text, **kwargs)
+        super().__init__(x, y, text=_text, **kwargs)
 
 
 class rect(element):
@@ -135,24 +134,24 @@ class rect(element):
 
 class ellipse(base):
     def __init__(self, cx, cy, rx, ry, **kwargs):
-        super(ellipse, self).__init__(cx=cx, cy=cy, rx=rx, ry=ry, **kwargs)
+        super().__init__(cx=cx, cy=cy, rx=rx, ry=ry, **kwargs)
 
 
 class image(element):
     def __init__(self, uri, x, y, width, height, **kwargs):
-        super(image, self).__init__(x, y, width, height, **kwargs)
+        super().__init__(x, y, width, height, **kwargs)
         self.add_attribute('xlink:href', uri)
 
 
 class polygon(base):
     def __init__(self, points, **kwargs):
         xylist = " ".join('%d,%d' % pt for pt in points)
-        super(polygon, self).__init__(points=xylist, **kwargs)
+        super().__init__(points=xylist, **kwargs)
 
 
 class path(base):
     def __init__(self, data, **kwargs):
-        super(path, self).__init__(d=data, **kwargs)
+        super().__init__(d=data, **kwargs)
 
 
 class pathdata:
@@ -238,7 +237,7 @@ class a(base):
 
 class filter(element):
     def __init__(self, x, y, width, height, **kwargs):
-        super(filter, self).__init__(x, y, width, height, **kwargs)
+        super().__init__(x, y, width, height, **kwargs)
 
 
 def svgclass(name):

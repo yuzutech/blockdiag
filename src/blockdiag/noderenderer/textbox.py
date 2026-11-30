@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 from blockdiag.noderenderer import install_renderer
 from blockdiag.noderenderer.base import NodeShape
@@ -22,7 +20,7 @@ from blockdiag.utils import XY, Box, images
 
 class TextBox(NodeShape):
     def __init__(self, node, metrics=None):
-        super(TextBox, self).__init__(node, metrics)
+        super().__init__(node, metrics)
 
         if self.node.background:
             size = images.get_image_size(self.node.background)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -487,7 +486,7 @@ class DiagramLayoutManager:
             return None
 
 
-class EdgeLayoutManager(object):
+class EdgeLayoutManager:
     def __init__(self, diagram):
         self.diagram = diagram
 

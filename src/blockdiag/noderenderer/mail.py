@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,7 +19,7 @@ from blockdiag.utils import XY, Box
 
 class Mail(NodeShape):
     def __init__(self, node, metrics=None):
-        super(Mail, self).__init__(node, metrics)
+        super().__init__(node, metrics)
 
         m = self.metrics.cell(self.node)
         r = self.metrics.cellsize * 2

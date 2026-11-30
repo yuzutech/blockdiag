@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +32,7 @@ def parse_fontpath(path):
         return (path, None)
 
 
-class FontInfo(object):
+class FontInfo:
     def __init__(self, family, path, size):
         self.path = path
         self.size = int(size)
@@ -98,7 +97,7 @@ class FontInfo(object):
         return copy.copy(self)
 
 
-class FontMap(object):
+class FontMap:
     BASE_FONTSIZE = 11
     fontsize = BASE_FONTSIZE
     default_fontfamily = 'sansserif'

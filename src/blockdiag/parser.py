@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 # Copyright (c) 2008/2009 Andrey Vlasovskikh
 #
@@ -35,7 +34,6 @@ At the moment, the parser builds only a parse tree, not an abstract syntax tree
   [1]: http://www.graphviz.org/doc/info/lang.html
 '''
 
-import io
 from collections import namedtuple
 from re import DOTALL, MULTILINE
 
@@ -265,5 +263,5 @@ def parse_string(string):
 
 
 def parse_file(path):
-    code = io.open(path, 'r', encoding='utf-8-sig').read()
+    code = open(path, encoding='utf-8-sig').read()
     return parse_string(code)

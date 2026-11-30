@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -230,7 +229,7 @@ class PDFImageDraw(base.ImageDraw):
             data = ImageReader(image)
             self.canvas.drawImage(data, box.x1, y, box.width, box.height,
                                   mask='auto', preserveAspectRatio=True)
-        except IOError:
+        except OSError:
             pass
 
     def save(self, filename, size, _format):

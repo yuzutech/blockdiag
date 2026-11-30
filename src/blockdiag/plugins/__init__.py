@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -60,7 +59,7 @@ def fire_node_event(node, name, *args):
     return all(handler.fire(name, node, *args) for handler in node_handlers)
 
 
-class NodeHandler(object):
+class NodeHandler:
     def __init__(self, diagram, **kwargs):
         self.diagram = diagram
         self.config = kwargs.get('config')

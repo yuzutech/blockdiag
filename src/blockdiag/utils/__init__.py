@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 import math
 import re
@@ -23,7 +21,7 @@ class XY(tuple):
     mapper = dict(x=0, y=1)
 
     def __new__(cls, x, y):
-        return super(XY, cls).__new__(cls, (x, y))
+        return super().__new__(cls, (x, y))
 
     def __getattr__(self, name):
         try:
@@ -40,7 +38,7 @@ class XY(tuple):
 
 class Size(tuple):
     def __new__(cls, width, height):
-        return super(Size, cls).__new__(cls, (width, height))
+        return super().__new__(cls, (width, height))
 
     @property
     def width(self):
@@ -76,7 +74,7 @@ class Box(list):
     mapper = dict(x1=0, y1=1, x2=2, y2=3, x=0, y=1)
 
     def __init__(self, x1, y1, x2, y2):
-        super(Box, self).__init__((x1, y1, x2, y2))
+        super().__init__((x1, y1, x2, y2))
 
     def __getattr__(self, name):
         try:

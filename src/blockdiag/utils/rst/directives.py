@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import io
 import os
 from collections import namedtuple
 from functools import wraps
@@ -102,12 +100,12 @@ class BlockdiagDirectiveBase(rst.Directive):
 
             try:
                 filename = self.source_filename(self.arguments[0])
-                fp = io.open(filename, 'r', encoding='utf-8-sig')
+                fp = open(filename, encoding='utf-8-sig')
                 try:
                     dotcode = fp.read()
                 finally:
                     fp.close()
-            except (IOError, OSError):
+            except OSError:
                 msg = 'External %s file %r not found or reading it failed' % \
                       (self.name, filename)
                 return [document.reporter.warning(msg, line=self.lineno)]
@@ -161,7 +159,7 @@ class BlockdiagDirective(BlockdiagDirectiveBase):
         else:
             align = None
 
-        results = super(BlockdiagDirective, self).run()
+        results = super().run()
 
         node = results[0]
         if not isinstance(node, self.node_class):

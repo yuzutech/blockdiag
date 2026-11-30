@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,14 +26,14 @@ from blockdiag.utils.bootstrap import Application, Options
 
 class BlockdiagOptions(Options):
     def build_parser(self):
-        super(BlockdiagOptions, self).build_parser()
+        super().build_parser()
         self.parser.add_option(
             '-s', '--separate', action='store_true',
             help='Separate diagram images for each group (SVG only)'
         )
 
     def validate(self):
-        super(BlockdiagOptions, self).validate()
+        super().validate()
 
         if self.options.separate and self.options.output is None:
             msg = "--separate option writes several files; " \
@@ -52,7 +51,7 @@ class BlockdiagApp(Application):
 
     def build_diagram(self, tree):
         if not self.options.separate:
-            return super(BlockdiagApp, self).build_diagram(tree)
+            return super().build_diagram(tree)
         else:
             DiagramBuilder = self.module.builder.SeparateDiagramBuilder
             DiagramDraw = self.module.drawer.DiagramDraw

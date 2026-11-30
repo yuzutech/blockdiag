@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +18,7 @@ from blockdiag.imagedraw import textfolder
 from blockdiag.utils import Box
 
 
-class ImageDraw(object):
+class ImageDraw:
     self_generative_methods = []
     nosideeffect_methods = ['set_canvas_size', 'textsize', 'textlinesize']
     supported_path = False
