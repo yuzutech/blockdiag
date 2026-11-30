@@ -307,18 +307,24 @@ class ImageDrawExBase(base.ImageDraw):
                 text_image = image.resize(basesize, Image.Resampling.LANCZOS)
                 self.paste(text_image, xy, text_image)
         else:
-            left, top, right, bottom = ttfont.getbbox(string)
+            # The text is laid out with the default (grayscale) ink box,
+            # but it is drawn in a monochrome mask whose ink can be a pixel
+            # wider: size the mask with the monochrome ink box, and keep
+            # the origin of the text where the layout expects it.
+            # getbbox() returns the ink box relative to the drawing origin,
+            # so shift the text to make the ink fit in the mask.
+            origin = ttfont.getbbox(string)[:2]
+            left, top, right, bottom = ttfont.getbbox(string, mode='1')
             size = (right - left, bottom - top)
 
             # Generate mask to support BDF(bitmap font)
-            # getbbox() returns the ink box relative to the drawing origin,
-            # so shift the text to make the ink fit in the mask
             mask = Image.new('1', size)
             draw = ImageDraw.Draw(mask)
             draw.text((-left, -top), string, fill='white', font=ttfont)
 
             # Rendering text
             filler = Image.new('RGB', size, fill)
+            xy = (xy[0] + left - origin[0], xy[1] + top - origin[1])
             self.paste(filler, xy, mask)
 
     def textarea(self, box, string, font, **kwargs):
