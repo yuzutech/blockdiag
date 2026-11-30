@@ -1,3 +1,96 @@
 [build-system]
-requires = ["setuptools", "docutils"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockdiag"
+dynamic = ["version"]
+description = "blockdiag generates block-diagram image from text"
+readme = "README.rst"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Takeshi Komiya", email = "i.tkomiya@gmail.com" },
+]
+keywords = ["diagram", "generator"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: System Administrators",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Text Processing :: Markup",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "setuptools",
+    "funcparserlib>=1.0.0a0",
+    "Pillow >= 12.0",
+    "webcolors",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "reportlab",
+]
+rst = [
+    "docutils",
+]
+testing = [
+    "pytest",
+    "flake8",
+    "flake8-coding",
+    "flake8-copyright",
+    "flake8-isort",
+    "reportlab",
+    "docutils",
+]
+
+[project.urls]
+Homepage = "https://github.com/yuzutech/blockdiag"
+Documentation = "http://blockdiag.com/"
+Download = "https://github.com/yuzutech/blockdiag/releases"
+"Issue tracker" = "https://github.com/yuzutech/blockdiag/issues"
+
+[project.scripts]
+blockdiag = "blockdiag.command:main"
+
+[project.entry-points.blockdiag_noderenderer]
+box = "blockdiag.noderenderer.box"
+square = "blockdiag.noderenderer.square"
+roundedbox = "blockdiag.noderenderer.roundedbox"
+diamond = "blockdiag.noderenderer.diamond"
+minidiamond = "blockdiag.noderenderer.minidiamond"
+mail = "blockdiag.noderenderer.mail"
+note = "blockdiag.noderenderer.note"
+cloud = "blockdiag.noderenderer.cloud"
+circle = "blockdiag.noderenderer.circle"
+ellipse = "blockdiag.noderenderer.ellipse"
+beginpoint = "blockdiag.noderenderer.beginpoint"
+endpoint = "blockdiag.noderenderer.endpoint"
+actor = "blockdiag.noderenderer.actor"
+"flowchart.database" = "blockdiag.noderenderer.flowchart.database"
+"flowchart.input" = "blockdiag.noderenderer.flowchart.input"
+"flowchart.loopin" = "blockdiag.noderenderer.flowchart.loopin"
+"flowchart.loopout" = "blockdiag.noderenderer.flowchart.loopout"
+"flowchart.terminator" = "blockdiag.noderenderer.flowchart.terminator"
+textbox = "blockdiag.noderenderer.textbox"
+dots = "blockdiag.noderenderer.dots"
+none = "blockdiag.noderenderer.none"
+
+[project.entry-points.blockdiag_plugins]
+attributes = "blockdiag.plugins.attributes"
+autoclass = "blockdiag.plugins.autoclass"
+
+[project.entry-points.blockdiag_imagedrawers]
+imagedraw_png = "blockdiag.imagedraw.png"
+imagedraw_svg = "blockdiag.imagedraw.svg"
+imagedraw_pdf = "blockdiag.imagedraw.pdf"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "blockdiag.__version__" }
