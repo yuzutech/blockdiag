@@ -22,6 +22,8 @@ import unittest
 from shutil import rmtree
 from tempfile import mkdtemp, mkstemp
 
+import pytest
+
 from blockdiag.builder import ScreenNodeBuilder
 from blockdiag.parser import parse_file
 
@@ -38,10 +40,9 @@ def supported_pil():
 
 
 def with_pil(fn):
-    if not supported_pil():
-        fn.__test__ = False
-
-    return fn
+    skip = pytest.mark.skipif(not supported_pil(),
+                              reason='Pillow is not available')
+    return skip(fn)
 
 
 def supported_pdf():
@@ -55,10 +56,9 @@ def supported_pdf():
 
 
 def with_pdf(fn):
-    if not supported_pdf():
-        fn.__test__ = False
-
-    return fn
+    skip = pytest.mark.skipif(not supported_pdf(),
+                              reason='reportlab is not available')
+    return skip(fn)
 
 
 def capture_stderr(func):
