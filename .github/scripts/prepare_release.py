@@ -4,8 +4,8 @@
 Usage: prepare_release.py VERSION NOTES_FILE
 
 - set ``__version__`` in src/blockdiag/__init__.py
-- find the section of the version in CHANGES.rst; an "Unreleased" or
-  "X.Y.Z (unreleased)" section is renamed to "VERSION (YYYY-MM-DD)"
+- find the section of the version in CHANGES.rst; an "Unreleased" section
+  is renamed to "VERSION (YYYY-MM-DD)"
 - write the content of this section to NOTES_FILE
 """
 
@@ -42,8 +42,7 @@ def release_notes(version):
     def find(predicate):
         return next((i for i in titles if predicate(lines[i].strip())), None)
 
-    # "Unreleased" or "X.Y.Z (unreleased)", whatever the version
-    start = find(lambda title: 'unreleased' in title.lower())
+    start = find(lambda title: title.lower() == 'unreleased')
     if start is None:
         start = find(lambda title: title.split(' ')[0] == version)
         if start is None:
