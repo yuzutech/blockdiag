@@ -1,0 +1,55 @@
+name: Release
+
+run-name: Release ${{ inputs.version }} by @${{ github.actor }}
+
+# Set the version, create the tag and the GitHub release.
+# The release notes are taken from CHANGES.rst: before running this workflow,
+# describe the changes in an "Unreleased" or "<version> (unreleased)" section
+# (it will be renamed to "<version> (<date>)") or in a section named after the version.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release (e.g. 3.4.4)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_VERSION: ${{ inputs.version }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check the inputs
+        run: |
+          if [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; then
+            echo "::error::Releases must be done from $DEFAULT_BRANCH (not $GITHUB_REF_NAME)"
+            exit 1
+          fi
+          version="${INPUT_VERSION#v}"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v6
+      - name: Check that the tag does not exist
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "::error::Tag $TAG already exists"
+            exit 1
+          fi
+      - name: Set the version and extract the release notes
+        run: python3 .github/scripts/prepare_release.py "$VERSION" "$RUNNER_TEMP/release-notes.md"
+      - name: Commit, tag and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Version $VERSION" src/blockdiag/__init__.py CHANGES.rst
+          git tag "$TAG"
+          git push --atomic origin "HEAD:$DEFAULT_BRANCH" "$TAG"
+      - name: Create the GitHub release
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
