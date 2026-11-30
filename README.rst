@@ -7,6 +7,8 @@ Fork of blockdiag
    :target: https://github.com/yuzutech/blockdiag/actions/workflows/main.yml
    :alt: GitHub Action CI build status
 
+Documentation: https://yuzutech.github.io/blockdiag/
+
 Features
 ========
 * Generate block-diagram from dot like text (basic feature)

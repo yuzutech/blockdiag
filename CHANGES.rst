@@ -6,6 +6,7 @@ Unreleased
 * Drop Python 3.12 and older support: Python 3.13, 3.14 and 3.15 are supported
 * Drop Pillow 11 and older support (the current and the previous major versions are supported)
 * Drop the dependency on setuptools, which is no longer used at runtime
+* Add a documentation site: https://yuzutech.github.io/blockdiag/
 * Fix a bug
 
   - Fix #25: PNG output clips the bottom of text (descenders and lower strokes missing)

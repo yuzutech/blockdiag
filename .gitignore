@@ -17,3 +17,4 @@ env/
 build/
 dist/
 venv/
+docs/_build/
