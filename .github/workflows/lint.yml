@@ -21,4 +21,4 @@ jobs:
           pip install tox
 
       - name: Run tox
-        run: tox -e flake8
+        run: tox -e lint

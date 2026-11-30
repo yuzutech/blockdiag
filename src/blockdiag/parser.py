@@ -40,8 +40,7 @@ from collections import namedtuple
 from re import DOTALL, MULTILINE
 
 from funcparserlib.lexer import LexerError, Token, make_tokenizer
-from funcparserlib.parser import (a, finished, forward_decl, many, maybe, skip,
-                                  some)
+from funcparserlib.parser import a, finished, forward_decl, many, maybe, skip, some
 
 ENCODING = 'utf-8'
 
@@ -60,7 +59,6 @@ class ParseException(Exception):
 
 def tokenize(string):
     """str -> Sequence(Token)"""
-    # flake8: NOQA
     specs = [                                                                 # NOQA
         ('Comment', (r'/\*(.|[\r\n])*?\*/', MULTILINE)),                      # NOQA
         ('Comment', (r'(//|#).*',)),                                          # NOQA
@@ -94,11 +92,19 @@ def oneplus_to_list(first, more):
 
 def parse(seq):
     """Sequence(Token) -> object"""
-    tokval = lambda x: x.value
-    op = lambda s: a(Token('Op', s)) >> tokval
-    op_ = lambda s: skip(op(s))
+    def tokval(x):
+        return x.value
+
+    def op(s):
+        return a(Token('Op', s)) >> tokval
+
+    def op_(s):
+        return skip(op(s))
+
+    def keyword(s):
+        return a(Token('Name', s)) >> tokval
+
     _id = some(lambda t: t.type in ['Name', 'Number', 'String']) >> tokval
-    keyword = lambda s: a(Token('Name', s)) >> tokval
 
     def make_node_list(node_list, attrs):
         return Statements([Node(node, attrs) for node in node_list])

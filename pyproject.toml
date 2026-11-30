@@ -40,10 +40,7 @@ rst = [
 ]
 testing = [
     "pytest",
-    "flake8",
-    "flake8-coding",
-    "flake8-copyright",
-    "flake8-isort",
+    "ruff",
     "reportlab",
     "docutils",
 ]
@@ -94,3 +91,14 @@ where = ["src"]
 
 [tool.setuptools.dynamic]
 version = { attr = "blockdiag.__version__" }
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+# E, W: pycodestyle, F: pyflakes, I: isort, CPY001: missing copyright notice
+select = ["E", "W", "F", "I", "CPY001"]
+# CPY001 is a preview rule: enable it without enabling the other preview rules
+preview = true
+explicit-preview-rules = true

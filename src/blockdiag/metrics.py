@@ -99,25 +99,25 @@ class AutoScaler(object):
             return value
 
         klass = value.__class__
-        if klass == XY:
+        if klass is XY:
             ret = XY(value.x * ratio, value.y * ratio)
-        elif klass == Size:
+        elif klass is Size:
             ret = Size(value.width * ratio, value.height * ratio)
-        elif klass == Box:
+        elif klass is Box:
             ret = Box(value[0] * ratio, value[1] * ratio,
                       value[2] * ratio, value[3] * ratio)
-        elif klass == tuple:
+        elif klass is tuple:
             ret = tuple([cls.scale(x, ratio) for x in value])
-        elif klass == list:
+        elif klass is list:
             ret = [cls.scale(x, ratio) for x in value]
-        elif klass == EdgeLines:
+        elif klass is EdgeLines:
             ret = EdgeLines()
             ret.polylines = cls.scale(value.polylines, ratio)
-        elif klass == FontInfo:
+        elif klass is FontInfo:
             ret = FontInfo(value.familyname, value.path, value.size * ratio)
-        elif klass == int:
+        elif klass is int:
             ret = value * ratio
-        elif klass == str:
+        elif klass is str:
             ret = value
         else:
             ret = cls(value, ratio)

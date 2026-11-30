@@ -17,9 +17,11 @@ import re
 import sys
 
 import blockdiag
-import blockdiag.builder
-import blockdiag.drawer
-import blockdiag.parser
+
+# the application reaches these modules as attributes of the "blockdiag" module
+import blockdiag.builder  # noqa: F401
+import blockdiag.drawer  # noqa: F401
+import blockdiag.parser  # noqa: F401
 from blockdiag.utils.bootstrap import Application, Options
 
 
