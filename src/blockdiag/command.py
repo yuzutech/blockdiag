@@ -31,6 +31,14 @@ class BlockdiagOptions(Options):
             help='Separate diagram images for each group (SVG only)'
         )
 
+    def validate(self):
+        super(BlockdiagOptions, self).validate()
+
+        if self.options.separate and self.options.output is None:
+            msg = "--separate option writes several files; " \
+                  "it needs an input file or an output file (-o FILE)."
+            raise RuntimeError(msg)
+
 
 class BlockdiagApp(Application):
     module = blockdiag
@@ -47,7 +55,7 @@ class BlockdiagApp(Application):
             DiagramBuilder = self.module.builder.SeparateDiagramBuilder
             DiagramDraw = self.module.drawer.DiagramDraw
 
-            basename = re.sub('.svg$', '', self.options.output)
+            basename = re.sub(r'\.svg$', '', self.options.output)
             for i, group in enumerate(DiagramBuilder.build(tree)):
                 outfile = '%s_%d.svg' % (basename, i + 1)
                 draw = DiagramDraw(self.options.type, group, outfile,

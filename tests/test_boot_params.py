@@ -54,8 +54,31 @@ class TestBootParams(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.parser.parse(['-Tsvgz', 'input.diag'])
 
+    def test_output_option(self):
+        options = self.parser.parse(['-Tsvg', '-o', 'output.svg', 'input.diag'])
+        self.assertEqual(options.output, 'output.svg')
+
+    def test_output_option_stdout(self):
+        options = self.parser.parse(['-Tsvg', '-o', '-', 'input.diag'])
+        self.assertIsNone(options.output)
+
+        options = self.parser.parse(['-Tsvg', '-'])
+        self.assertIsNone(options.output)
+
     def test_separate_option_svg(self):
-        self.parser.parse(['-Tsvg', '--separate', 'input.diag'])
+        options = self.parser.parse(['-Tsvg', '--separate', 'input.diag'])
+        self.assertEqual(options.output, 'input.svg')
+
+    def test_separate_option_without_output_file(self):
+        with self.assertRaises(RuntimeError):
+            self.parser.parse(['-Tsvg', '--separate', '-'])
+
+        with self.assertRaises(RuntimeError):
+            self.parser.parse(['-Tsvg', '--separate', '-o', '-', 'input.diag'])
+
+        options = self.parser.parse(['-Tsvg', '--separate',
+                                     '-o', 'output.svg', '-'])
+        self.assertEqual(options.output, 'output.svg')
 
     def test_separate_option_png(self):
         self.parser.parse(['-Tpng', '--separate', 'input.diag'])

@@ -183,10 +183,10 @@ class Options(object):
             sys.exit(0)
 
         self.options.input = self.args.pop(0)
-        if self.options.output:
-            pass
-        elif self.options.output == '-':
+        if self.options.output == '-':
             self.options.output = None
+        elif self.options.output:
+            pass
         else:
             if self.options.input == '-':
                 self.options.output = None

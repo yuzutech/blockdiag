@@ -16,10 +16,14 @@
 import re
 from io import StringIO
 
+# characters that an XML 1.0 document can not contain, even escaped
+_INVALID_XML_CHARS = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]')
+
 
 def _escape(s):
     if not isinstance(s, str):
         s = str(s)
+    s = _INVALID_XML_CHARS.sub('', s)
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 

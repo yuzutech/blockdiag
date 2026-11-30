@@ -16,6 +16,7 @@
 import os
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from blockdiag.command import BlockdiagApp
 from tests.utils import TemporaryDirectory
@@ -103,6 +104,26 @@ class TestBlockdiagApp(unittest.TestCase):
                     self.assertNotIn('<image', svg.read())
             finally:
                 tmpdir.clean()
+
+    def test_app_generates_valid_svg_from_control_characters(self):
+        try:
+            tmpdir = TemporaryDirectory()
+            fd, diagpath = tmpdir.mkstemp()
+            os.write(fd, b'blockdiag { A [label = "x\x01y\x1fz"]; }')
+            os.close(fd)
+            fd, tmpfile = tmpdir.mkstemp()
+            os.close(fd)
+
+            args = ['-T', 'SVG', '-o', tmpfile, diagpath]
+            self.assertEqual(0, BlockdiagApp().run(args))
+
+            # characters not allowed in XML are removed
+            tree = ElementTree.parse(tmpfile)
+            texts = [e.text for e in tree.iter()
+                     if e.tag.endswith('}text')]
+            self.assertEqual(['xyz'], texts)
+        finally:
+            tmpdir.clean()
 
     def test_app_reads_node_icons(self):
         testdir = os.path.dirname(__file__)
