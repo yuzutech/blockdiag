@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,7 +15,7 @@
 
 def cmp_to_key(mycmp):
     """Convert a cmp= function into a key= function"""
-    class K(object):
+    class K:
         __slots__ = ['obj']
 
         def __init__(self, obj, *args):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -260,7 +259,7 @@ class SVGImageDrawElement(_base.ImageDraw):
                 try:
                     stream = images.open(url, mode='png')
                     url = "data:;base64," + b64encode(stream.read()).decode('utf-8')
-                except IOError:
+                except OSError:
                     url = None
                 finally:
                     if stream:
@@ -285,7 +284,7 @@ class SVGImageDrawElement(_base.ImageDraw):
 
 class SVGImageDraw(SVGImageDrawElement):
     def __init__(self, filename, **kwargs):
-        super(SVGImageDraw, self).__init__(None)
+        super().__init__(None)
 
         self.filename = filename
         self.options = kwargs

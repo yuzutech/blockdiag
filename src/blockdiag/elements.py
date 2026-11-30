@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +21,7 @@ from blockdiag.utils import XY, images, unquote, urlutil, uuid
 from blockdiag.utils.logging import warning
 
 
-class Base(object):
+class Base:
     basecolor = (255, 255, 255)
     textcolor = (0, 0, 0)
     fontfamily = None
@@ -114,7 +113,7 @@ class Element(Base):
 
     @classmethod
     def clear(cls):
-        super(Element, cls).clear()
+        super().clear()
         cls.namespace = {}
         cls.basecolor = (255, 255, 255)
         cls.textcolor = (0, 0, 0)
@@ -164,7 +163,7 @@ class DiagramNode(Element):
 
     @classmethod
     def clear(cls):
-        super(DiagramNode, cls).clear()
+        super().clear()
         cls.shape = 'box'
         cls.linecolor = (0, 0, 0)
         cls.label_orientation = 'horizontal'
@@ -173,7 +172,7 @@ class DiagramNode(Element):
                             description='Description')
 
     def __init__(self, elemid):
-        super(DiagramNode, self).__init__(elemid)
+        super().__init__(elemid)
 
         self.label = unquote(elemid) or ''
         self.numbered = None
@@ -188,7 +187,7 @@ class DiagramNode(Element):
 
     def set_attribute(self, attr):
         if plugins.fire_node_event(self, 'attr_changing', attr):
-            super(DiagramNode, self).set_attribute(attr)
+            super().set_attribute(attr)
             plugins.fire_node_event(self, 'attr_changed', attr)
 
     def set_linecolor(self, color):
@@ -246,11 +245,11 @@ class NodeGroup(Element):
 
     @classmethod
     def clear(cls):
-        super(NodeGroup, cls).clear()
+        super().clear()
         cls.basecolor = (243, 152, 0)
 
     def __init__(self, elemid):
-        super(NodeGroup, self).__init__(elemid)
+        super().__init__(elemid)
 
         self.level = 0
         self.separated = False
@@ -263,7 +262,7 @@ class NodeGroup(Element):
         self.href = None
 
     def duplicate(self):
-        copied = super(NodeGroup, self).duplicate()
+        copied = super().duplicate()
         copied.nodes = []
         copied.edges = []
 
@@ -289,8 +288,7 @@ class NodeGroup(Element):
                 if preorder:
                     yield node
 
-                for subnode in node.traverse_nodes(preorder=preorder):
-                    yield subnode
+                yield from node.traverse_nodes(preorder=preorder)
 
                 if not preorder:
                     yield node
@@ -398,8 +396,7 @@ class DiagramEdge(Base):
     @classmethod
     def find_all(cls):
         for v1 in cls.namespace.values():
-            for v2 in v1.values():
-                yield v2
+            yield from v1.values()
 
     @classmethod
     def find_by_level(cls, level):
@@ -429,7 +426,7 @@ class DiagramEdge(Base):
 
     @classmethod
     def clear(cls):
-        super(DiagramEdge, cls).clear()
+        super().clear()
         cls.namespace = {}
         cls.basecolor = (0, 0, 0)
 
@@ -557,14 +554,14 @@ class Diagram(NodeGroup):
 
     @classmethod
     def clear(cls):
-        super(Diagram, cls).clear()
+        super().clear()
         cls.shadow_style = 'blur'
         cls.linecolor = (0, 0, 0)
         cls.classes = {}
         noderenderer.clear_default_namespace()
 
     def __init__(self):
-        super(Diagram, self).__init__(None)
+        super().__init__(None)
 
         self.config = None
         self.node_width = None

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,7 +17,7 @@ import functools
 from blockdiag.utils import XY, Box
 
 
-class LazyReceiver(object):
+class LazyReceiver:
     def __init__(self, target):
         self.target = target
         self.calls = []
@@ -66,7 +65,7 @@ class LazySubReceiver(LazyReceiver):
         self.name = name
         self.args = args
         self.kwargs = kwargs
-        super(LazySubReceiver, self).__init__(target)
+        super().__init__(target)
 
     def __call__(self, target, *args, **kwargs):
         method = self._find_method(self.name)
@@ -76,7 +75,7 @@ class LazySubReceiver(LazyReceiver):
 
 class LineJumpDrawFilter(LazyReceiver):
     def __init__(self, target, jump_radius):
-        super(LineJumpDrawFilter, self).__init__(target)
+        super().__init__(target)
         self.ytree = []
         self.x_cross = {}
         self.y_cross = {}

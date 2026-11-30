@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,12 +12,11 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import io
 from configparser import ConfigParser
 
 
 class ConfigParser(ConfigParser):
     def read(self, path):
-        fd = io.open(path, 'r', encoding='utf-8-sig')
+        fd = open(path, encoding='utf-8-sig')
         self.read_file(fd)
         fd.close()

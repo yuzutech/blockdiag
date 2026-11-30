@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,12 +12,11 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 from blockdiag.utils import XY, Box, images
 
 
-class NodeShape(object):
+class NodeShape:
     def __init__(self, node, metrics):
         self.node = node
         self.metrics = metrics

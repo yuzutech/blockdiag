@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,7 +17,7 @@ from blockdiag import plugins
 
 class NodeAttributes(plugins.NodeHandler):
     def __init__(self, diagram, **kwargs):
-        super(NodeAttributes, self).__init__(diagram, **kwargs)
+        super().__init__(diagram, **kwargs)
 
         node_klass = diagram._DiagramNode
         for name, label in kwargs.items():

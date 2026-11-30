@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 from blockdiag.imagedraw.simplesvg import pathdata
 from blockdiag.noderenderer import install_renderer
@@ -23,7 +21,7 @@ from blockdiag.utils import Box
 
 class Cloud(NodeShape):
     def __init__(self, node, metrics=None):
-        super(Cloud, self).__init__(node, metrics)
+        super().__init__(node, metrics)
 
         pt = metrics.cell(node).topleft
         rx = (self.node.width or self.metrics.node_width) // 12

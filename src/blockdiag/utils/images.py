@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,8 +12,8 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
+import builtins
 import io
 import os
 import re
@@ -40,7 +39,7 @@ def urlopen(url, *args, **kwargs):
             tmpfile.flush()
             urlopen_cache[url] = tmpfile.name
 
-    return io.open(urlopen_cache[url], 'rb')
+    return builtins.open(urlopen_cache[url], 'rb')
 
 
 def get_image_size(image):
@@ -83,7 +82,7 @@ def wand_open(url, stream):
         import wand.image
     except Exception:
         warning("unknown image type: %s", url)
-        raise IOError
+        raise OSError
 
     try:
         png_image = io.BytesIO()
@@ -94,7 +93,7 @@ def wand_open(url, stream):
             return png_image
     except Exception as exc:
         warning("Fail to convert %s to PNG: %r", url, exc)
-        raise IOError
+        raise OSError
 
 
 def pillow_open(url, stream):
@@ -103,7 +102,7 @@ def pillow_open(url, stream):
             return url
         else:
             return Image.open(stream)
-    except IOError:
+    except OSError:
         stream.seek(0)
         png_stream = wand_open(url, stream)
 
@@ -115,16 +114,16 @@ def open(url, mode='Pillow'):
         stream = url
     elif not external_images:
         warning("external images are disabled: %s", url)
-        raise IOError
+        raise OSError
     elif not urlutil.isurl(url):
-        stream = io.open(url, 'rb')
+        stream = builtins.open(url, 'rb')
     else:
         try:
             # wrap BytesIO for rewind stream
             stream = io.BytesIO(urlopen(url).read())
         except Exception:
             warning("Could not retrieve: %s", url)
-            raise IOError
+            raise OSError
 
     image = pillow_open(url, stream)
     if mode.lower() == 'pillow':
@@ -138,7 +137,7 @@ def open(url, mode='Pillow'):
                 stream.close()
         except Exception:
             warning("Could not convert image: %s", url)
-            raise IOError
+            raise OSError
 
         png_image.seek(0)
         return png_image

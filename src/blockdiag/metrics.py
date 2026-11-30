@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 import copy
 from collections import defaultdict
@@ -26,7 +24,7 @@ from blockdiag.utils.fontmap import FontInfo, FontMap
 cellsize = 8
 
 
-class EdgeLines(object):
+class EdgeLines:
     def __init__(self):
         self.xy = None
         self.stroking = False
@@ -69,7 +67,7 @@ class EdgeLines(object):
         return lines
 
 
-class AutoScaler(object):
+class AutoScaler:
     def __init__(self, subject, scale_ratio):
         self.subject = subject
         self.scale_ratio = scale_ratio
@@ -129,7 +127,7 @@ class AutoScaler(object):
         return self.subject
 
 
-class DiagramMetrics(object):
+class DiagramMetrics:
     cellsize = cellsize
     edge_layout = 'normal'
     node_padding = 4
@@ -234,7 +232,7 @@ class DiagramMetrics(object):
         return self.spreadsheet.pagesize(width, height)
 
 
-class SubMetrics(object):
+class SubMetrics:
     def __getattr__(self, name):
         # avoid recursion-error on Python 2.6
         if 'metrics' not in self.__dict__:
@@ -939,7 +937,7 @@ class FlowchartLandscapeEdgeMetrics(LandscapeEdgeMetrics):
             else:
                 heads.append(None)
         else:
-            heads = super(FlowchartLandscapeEdgeMetrics, self).headshapes
+            heads = super().headshapes
 
         return heads
 
@@ -965,7 +963,7 @@ class FlowchartLandscapeEdgeMetrics(LandscapeEdgeMetrics):
 
             shaft.lineTo(node2.left)
         else:
-            shaft = super(FlowchartLandscapeEdgeMetrics, self)._shaft
+            shaft = super()._shaft
 
         return shaft
 
@@ -985,7 +983,7 @@ class FlowchartLandscapeEdgeMetrics(LandscapeEdgeMetrics):
                 box = Box(cell1.bottom.x, cell2.left.y - span.y // 2,
                           cell1.bottom.x, cell2.left.y)
         else:
-            box = super(FlowchartLandscapeEdgeMetrics, self).labelbox
+            box = super().labelbox
 
         return box
 
@@ -1012,7 +1010,7 @@ class FlowchartPortraitEdgeMetrics(PortraitEdgeMetrics):
             else:
                 heads.append(None)
         else:
-            heads = super(FlowchartPortraitEdgeMetrics, self).headshapes
+            heads = super().headshapes
 
         return heads
 
@@ -1039,7 +1037,7 @@ class FlowchartPortraitEdgeMetrics(PortraitEdgeMetrics):
 
             shaft.lineTo(node2.top)
         else:
-            shaft = super(FlowchartPortraitEdgeMetrics, self)._shaft
+            shaft = super()._shaft
 
         return shaft
 
@@ -1062,6 +1060,6 @@ class FlowchartPortraitEdgeMetrics(PortraitEdgeMetrics):
                 box = Box(cell1.bottom.x, cell2.left.y - span.y // 2,
                           cell1.bottom.x, cell2.left.y)
         else:
-            box = super(FlowchartPortraitEdgeMetrics, self).labelbox
+            box = super().labelbox
 
         return box

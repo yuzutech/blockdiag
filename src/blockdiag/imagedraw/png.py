@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 import math
 import re
@@ -77,8 +75,7 @@ def dashize_line(line, length):
             x += 1
             y += m
 
-        for p1, p2 in istep(stepslice(locus, length)):
-            yield (p1, p2)
+        yield from istep(stepslice(locus, length))
 
 
 def style2cycle(style, thick):
@@ -268,7 +265,7 @@ class ImageDrawExBase(base.ImageDraw):
 
     @property
     def textfolder(self):
-        textfolder = super(ImageDrawExBase, self).textfolder
+        textfolder = super().textfolder
         return partial(textfolder, scale=self.scale_ratio)
 
     @memoize
@@ -406,7 +403,7 @@ class ImageDrawExBase(base.ImageDraw):
                 self.paste(image, (round(x), round(y)), mask=image)
             else:
                 self.paste(image, (round(x), round(y)))
-        except IOError:
+        except OSError:
             pass
 
     def save(self, filename, size, _format):
@@ -482,15 +479,15 @@ def blurred(fn):
 class ImageDrawEx(ImageDrawExBase):
     @blurred
     def ellipse(self, box, **kwargs):
-        super(ImageDrawEx, self).ellipse(box, **kwargs)
+        super().ellipse(box, **kwargs)
 
     @blurred
     def rectangle(self, box, **kwargs):
-        super(ImageDrawEx, self).rectangle(box, **kwargs)
+        super().rectangle(box, **kwargs)
 
     @blurred
     def polygon(self, xy, **kwargs):
-        super(ImageDrawEx, self).polygon(xy, **kwargs)
+        super().polygon(xy, **kwargs)
 
 
 def setup(self):

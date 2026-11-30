@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +18,7 @@ from blockdiag.noderenderer.base import NodeShape
 
 class NoneShape(NodeShape):
     def __init__(self, node, metrics=None):
-        super(NoneShape, self).__init__(node, metrics)
+        super().__init__(node, metrics)
 
         p = metrics.cell(node).center
         self.connectors = [p, p, p, p]

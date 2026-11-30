@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +18,7 @@ from blockdiag import imagedraw, noderenderer
 from blockdiag.metrics import AutoScaler, DiagramMetrics
 
 
-class DiagramDraw(object):
+class DiagramDraw:
     shadow_colors = defaultdict(lambda: (0, 0, 0))
     shadow_colors['PNG'] = (64, 64, 64)
     shadow_colors['PDF'] = (144, 144, 144)
@@ -70,8 +69,7 @@ class DiagramDraw(object):
     @property
     def edges(self):
         edges = self.diagram.traverse_edges(preorder=True)
-        for edge in (e for e in edges if e.style != 'none'):
-            yield edge
+        yield from (e for e in edges if e.style != 'none')
 
     def pagesize(self, scaled=False):
         if scaled:

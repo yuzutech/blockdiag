@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from __future__ import division
 
 from blockdiag.noderenderer import install_renderer
 from blockdiag.noderenderer.base import NodeShape
@@ -22,7 +20,7 @@ from blockdiag.utils import XY, Box
 
 class Circle(NodeShape):
     def __init__(self, node, metrics=None):
-        super(Circle, self).__init__(node, metrics)
+        super().__init__(node, metrics)
 
         cell = metrics.cell(node)
         r = min(cell.box.width, cell.box.height) // 2 + \

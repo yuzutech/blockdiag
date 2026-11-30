@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +27,7 @@ from blockdiag.utils.fontmap import FontMap, parse_fontpath
 from blockdiag.utils.logging import error, warning
 
 
-class Application(object):
+class Application:
     module = None
     options = None
 
@@ -126,7 +125,7 @@ class Application(object):
                 self.cleanup_handlers.remove(handler)
 
 
-class Options(object):
+class Options:
     def __init__(self, module):
         self.parser = None
         self.args = None

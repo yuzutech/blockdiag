@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -66,7 +65,7 @@ def get(*args, **kwargs):
         return HorizontalTextFolder(*args, **kwargs)
 
 
-class VerticalTextFolder(object):
+class VerticalTextFolder:
     def __init__(self, drawer, box, string, font, **kwargs):
         self.drawer = drawer
         self.box = box
@@ -188,7 +187,7 @@ class VerticalTextFolder(object):
         return lines
 
 
-class HorizontalTextFolder(object):
+class HorizontalTextFolder:
     def __init__(self, drawer, box, string, font, **kwargs):
         self.drawer = drawer
         self.box = box

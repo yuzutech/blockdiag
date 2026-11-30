@@ -97,8 +97,9 @@ line-length = 120
 src = ["src"]
 
 [tool.ruff.lint]
-# E, W: pycodestyle, F: pyflakes, I: isort, CPY001: missing copyright notice
-select = ["E", "W", "F", "I", "CPY001"]
+# E, W: pycodestyle, F: pyflakes, I: isort, UP: pyupgrade, CPY001: missing copyright notice
+select = ["E", "W", "F", "I", "UP", "CPY001"]
+ignore = ["UP031"]
 # CPY001 is a preview rule: enable it without enabling the other preview rules
 preview = true
 explicit-preview-rules = true
