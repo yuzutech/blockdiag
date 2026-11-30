@@ -38,6 +38,10 @@ def set_default_namespace(path):
         searchpath.append(path)
 
 
+def clear_default_namespace():
+    searchpath[:] = []
+
+
 def get(shape):
     if not renderers:
         init_renderers()

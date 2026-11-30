@@ -15,7 +15,9 @@
 
 from collections import defaultdict
 
-from tests.utils import BuilderTestCase
+from blockdiag import plugins
+from blockdiag.parser import parse_string
+from tests.utils import BuilderTestCase, capture_stderr
 
 
 class TestBuilderNode(BuilderTestCase):
@@ -45,6 +47,13 @@ class TestBuilderNode(BuilderTestCase):
         self.assertNodeShape(diagram, {'A': 'flowchart.condition',
                                        'B': 'condition',
                                        'Z': 'box'})
+
+    def test_shape_namespace_is_not_kept_for_the_next_diagram(self):
+        self.build('node_shape_namespace.diag')
+
+        # "input" is only known as "flowchart.input"
+        with self.assertRaises(AttributeError):
+            self._build(parse_string('{ A [shape = "input"]; }'))
 
     def test_node_has_multilined_label_diagram(self):
         diagram = self.build('node_has_multilined_label.diag')
@@ -150,6 +159,20 @@ class TestBuilderNode(BuilderTestCase):
         self.assertNodeColor(diagram, {'A_emphasis': (255, 0, 0),
                                        'B_emphasis': (255, 0, 0),
                                        'C': (255, 255, 255)})
+
+    def test_plugins_following_an_already_loaded_one_are_loaded(self):
+        @capture_stderr
+        def build():
+            code = '{ plugins = "autoclass, autoclass, attributes"; A; }'
+            self._build(parse_string(code))
+            self.assertEqual(['autoclass', 'attributes'],
+                             plugins.loaded_plugins)
+
+        plugins.cleanup()
+        try:
+            build()
+        finally:
+            plugins.cleanup()
 
     def test_plugin_attributes_diagram(self):
         diagram = self.build('plugin_attributes.diag')

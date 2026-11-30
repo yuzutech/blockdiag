@@ -12,6 +12,8 @@ Unreleased
   - ``-o -`` writes to a file named ``-`` instead of the standard output
   - ``--separate`` fails with an obscure error when the diagram is read from the standard input without ``-o``
   - SVG output is not well-formed when the diagram contains control characters
+  - The plugins listed after an already loaded one are not loaded
+  - ``shape_namespace`` is kept for the next diagrams built by the same process
 
 3.4.3 (2026-11-09)
 ------------------

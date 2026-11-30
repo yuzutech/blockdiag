@@ -561,6 +561,7 @@ class Diagram(NodeGroup):
         cls.shadow_style = 'blur'
         cls.linecolor = (0, 0, 0)
         cls.classes = {}
+        noderenderer.clear_default_namespace()
 
     def __init__(self):
         super(Diagram, self).__init__(None)
