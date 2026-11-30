@@ -13,17 +13,17 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
+import io
 import os
 import re
 import sys
-import unittest
 from xml.etree import ElementTree
 
 import pytest
 
 import blockdiag
 import blockdiag.command
-from tests.utils import (TemporaryDirectory, capture_stderr, supported_pdf, supported_pil)
+from tests.utils import capture_stderr, supported_pdf, supported_pil
 
 TESTDIR = os.path.dirname(__file__)
 FONTPATH = os.path.join(TESTDIR, 'VLGothic', 'VL-Gothic-Regular.ttf')
@@ -62,144 +62,99 @@ for file_source in files:
 
 
 @pytest.mark.parametrize("source,file_type,options", generate_with_separate_testdata)
-def test_generate_with_separate_option(source, file_type, options):
-    generate(source, file_type, options)
+def test_generate_with_separate_option(source, file_type, options, tmp_path):
+    generate(source, file_type, options, tmp_path)
 
 
 @pytest.mark.parametrize("source,file_type,options", generate_testdata)
-def test_generate_with_separate(source, file_type, options):
-    generate(source, file_type, options)
+def test_generate(source, file_type, options, tmp_path):
+    generate(source, file_type, options, tmp_path)
+
+
+def skip_unless_supported(file_type):
+    if file_type == 'png':
+        if not supported_pil():
+            pytest.skip('Pillow is not available')
+    elif file_type == 'pdf':
+        if not supported_pdf():
+            pytest.skip('reportlab is not available')
+    else:
+        return
+
+    if os.environ.get('ALL_TESTS') is None:
+        pytest.skip('Skipped by default. To enable it, specify $ALL_TESTS=1')
 
 
 @capture_stderr
-def generate(source, file_type, options):
-    if file_type == 'png':
-        if not supported_pil():
-            unittest.skip('Pillow is not available')
-            return
-        if os.environ.get('ALL_TESTS') is None:
-            unittest.skip('Skipped by default. To enable it, specify $ALL_TESTS=1')
-            return
-    elif file_type == 'pdf':
-        if not supported_pdf():
-            unittest.skip('reportlab is not available')
-            return
-        if os.environ.get('ALL_TESTS') is None:
-            unittest.skip('Skipped by default. To enable it, specify $ALL_TESTS=1')
-            return
+def generate(source, file_type, options, tmp_path):
+    skip_unless_supported(file_type)
 
-    tmpdir = None
-    try:
-        tmpdir = TemporaryDirectory()
-        fd, tmp_file = tmpdir.mkstemp()
-        os.close(fd)
-        blockdiag.command.main(
-            [
-                '--debug',
-                '-T',
-                file_type,
-                '-o', tmp_file, source
-            ] + list(options)
-        )
-    finally:
-        if tmpdir is not None:
-            tmpdir.clean()
+    outfile = str(tmp_path / 'diagram')
+    blockdiag.command.main(['--debug', '-T', file_type, '-o', outfile, source] + list(options))
 
 
-def not_exist_font_config_option_test():
+def test_not_exist_font_config_option():
     args = ['-f', '/font_is_not_exist', '-f', FONTPATH, 'input.diag']
     options = blockdiag.command.BlockdiagOptions(blockdiag).parse(args)
 
     from blockdiag.utils.bootstrap import detectfont
-    detectfont(options)
+    assert detectfont(options) == FONTPATH
 
 
-def stdin_test():
-    testdir = os.path.dirname(__file__)
-    diagpath = os.path.join(testdir, 'diagrams', 'single_edge.diag')
+def test_stdin(tmp_path, monkeypatch):
+    diagpath = os.path.join(TESTDIR, 'diagrams', 'single_edge.diag')
+    with open(diagpath) as fd:
+        monkeypatch.setattr(sys, 'stdin', io.StringIO(fd.read()))
 
-    try:
-        stdin = sys.stdin
-        sys.stdin = open(diagpath, 'r')
+    outfile = tmp_path / 'diagram.svg'
+    ret = blockdiag.command.main(['-T', 'SVG', '-o', str(outfile), '-'])
 
-        tmpdir = TemporaryDirectory()
-        fd, tmpfile = tmpdir.mkstemp()
-        os.close(fd)
-
-        args = ['-T', 'SVG', '-o', tmpfile, '-']
-        ret = blockdiag.command.main(args)
-        assert ret == 0
-    finally:
-        sys.stdin = stdin
-        tmpdir.clean()
+    assert ret == 0
+    assert outfile.stat().st_size > 0
 
 
 @capture_stderr
-def ghostscript_not_found_test():
-    testdir = os.path.dirname(__file__)
-    diagpath = os.path.join(testdir, 'diagrams', 'background_url_image.diag')
+def test_ghostscript_not_found(tmp_path, monkeypatch):
+    diagpath = os.path.join(TESTDIR, 'diagrams', 'background_url_image.diag')
+    monkeypatch.setenv('PATH', '')
 
-    try:
-        old_path = os.environ['PATH']
-        os.environ['PATH'] = ''
-        tmpdir = TemporaryDirectory()
-        fd, tmpfile = tmpdir.mkstemp()
-        os.close(fd)
+    outfile = tmp_path / 'diagram.svg'
+    ret = blockdiag.command.main(['-T', 'SVG', '-o', str(outfile), diagpath])
 
-        args = ['-T', 'SVG', '-o', tmpfile, diagpath]
-        ret = blockdiag.command.main(args)
-        assert 'Could not convert image:' in sys.stderr.getvalue()
-        assert ret == 0
-    finally:
-        tmpdir.clean()
-        os.environ['PATH'] = old_path
+    assert 'Could not convert image:' in sys.stderr.getvalue()
+    assert ret == 0
 
 
 @capture_stderr
-def svg_includes_source_code_tag_test():
-    testdir = os.path.dirname(__file__)
-    diagpath = os.path.join(testdir, 'diagrams', 'single_edge.diag')
+def test_svg_includes_source_code_tag(tmp_path):
+    diagpath = os.path.join(TESTDIR, 'diagrams', 'single_edge.diag')
 
-    try:
-        tmpdir = TemporaryDirectory()
-        fd, tmpfile = tmpdir.mkstemp()
-        os.close(fd)
+    outfile = tmp_path / 'diagram.svg'
+    blockdiag.command.main(['-T', 'SVG', '-o', str(outfile), diagpath])
 
-        args = ['-T', 'SVG', '-o', tmpfile, diagpath]
-        blockdiag.command.main(args)
+    # compare embeded source code
+    with open(diagpath) as fd:
+        source_code = fd.read()
+    tree = ElementTree.parse(outfile)
+    desc = tree.find('{http://www.w3.org/2000/svg}desc')
 
-        # compare embeded source code
-        source_code = open(diagpath).read()
-        tree = ElementTree.parse(tmpfile)
-        desc = tree.find('{http://www.w3.org/2000/svg}desc')
-
-        # strip spaces
-        source_code = re.sub(r'\s+', ' ', source_code)
-        embeded = re.sub(r'\s+', ' ', desc.text)
-        assert source_code == embeded
-    finally:
-        tmpdir.clean()
+    # strip spaces
+    source_code = re.sub(r'\s+', ' ', source_code)
+    embeded = re.sub(r'\s+', ' ', desc.text)
+    assert source_code == embeded
 
 
 @capture_stderr
-def svg_sanitizes_url_on_error_test():
-    testdir = os.path.dirname(__file__)
-    diagpath = os.path.join(testdir, 'diagrams', 'background_url_local.diag')
+def test_svg_sanitizes_url_on_error(tmp_path):
+    diagpath = os.path.join(TESTDIR, 'diagrams', 'background_url_local.diag')
 
-    try:
-        tmpdir = TemporaryDirectory()
-        fd, tmpfile = tmpdir.mkstemp()
-        os.close(fd)
+    outfile = tmp_path / 'diagram.svg'
+    ret = blockdiag.command.main(['-T', 'SVG', '-o', str(outfile), diagpath])
+    tree = ElementTree.parse(outfile)
+    images = tree.findall('{http://www.w3.org/2000/svg}image')
+    valid_url, invalid_url = [image.attrib.get('{http://www.w3.org/1999/xlink}href') for image in images]
 
-        args = ['-T', 'SVG', '-o', tmpfile, diagpath]
-        ret = blockdiag.command.main(args)
-        tree = ElementTree.parse(tmpfile)
-        images = tree.findall('{http://www.w3.org/2000/svg}image')
-        valid_url, invalid_url = [image.attrib.get('{http://www.w3.org/1999/xlink}href') for image in images]
-
-        assert valid_url
-        assert not invalid_url
-        assert 'unknown image type:' in sys.stderr.getvalue()
-        assert ret == 0
-    finally:
-        tmpdir.clean()
+    assert valid_url
+    assert not invalid_url
+    assert 'unknown image type:' in sys.stderr.getvalue()
+    assert ret == 0
