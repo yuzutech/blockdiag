@@ -319,10 +319,11 @@ class ImageDrawExBase(base.ImageDraw):
                     left, top, right, bottom = self.draw.textbbox((0, 0), string)
                     size = (right - left, bottom - top)
                 else:
+                    left, top = 0, 0
                     size = self.draw.textsize(string)
                 image = Image.new('RGBA', size)
                 draw = ImageDraw.Draw(image)
-                draw.text((0, 0), string, fill=fill)
+                draw.text((-left, -top), string, fill=fill)
                 del draw
 
                 basesize = (size[0] * self.scale_ratio,
@@ -334,12 +335,15 @@ class ImageDrawExBase(base.ImageDraw):
                 left, top, right, bottom = ttfont.getbbox(string)
                 size = (right - left, bottom - top)
             else:
+                left, top = 0, 0
                 size = ttfont.getsize(string)
 
             # Generate mask to support BDF(bitmap font)
+            # getbbox() returns the ink box relative to the drawing origin,
+            # so shift the text to make the ink fit in the mask
             mask = Image.new('1', size)
             draw = ImageDraw.Draw(mask)
-            draw.text((0, 0), string, fill='white', font=ttfont)
+            draw.text((-left, -top), string, fill='white', font=ttfont)
 
             # Rendering text
             filler = Image.new('RGB', size, fill)
