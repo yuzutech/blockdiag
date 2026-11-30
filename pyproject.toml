@@ -25,7 +25,6 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "setuptools",
     "funcparserlib>=1.0.0a0",
     "Pillow >= 12.0",
     "webcolors",
