@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -83,7 +82,7 @@ class TestBlockdiagApp(unittest.TestCase):
 
         def urlopen(url, *args, **kwargs):
             opened.append(url)
-            raise IOError
+            raise OSError
 
         for diagram in ('background_url_image.diag',
                         'background_url_local.diag',

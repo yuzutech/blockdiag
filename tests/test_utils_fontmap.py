@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,8 +19,8 @@ import unittest
 from collections import namedtuple
 from io import StringIO
 
-from tests.utils import capture_stderr
 from blockdiag.utils.fontmap import FontInfo, FontMap
+from tests.utils import capture_stderr
 
 FontElement = namedtuple('FontElement', 'fontfamily fontsize')
 
@@ -173,8 +172,7 @@ class TestUtilsFontmap(unittest.TestCase):
         self.assertEqual(11, font1.size)
 
     def test_fontmap_normal_config(self):
-        _config = "[fontmap]\nsansserif: %s\nsansserif-bold: %s\n" % \
-                  (self.fontpath[0], self.fontpath[1])
+        _config = f"[fontmap]\nsansserif: {self.fontpath[0]}\nsansserif-bold: {self.fontpath[1]}\n"
         config = StringIO(_config)
         fmap = FontMap(config)
 
@@ -215,15 +213,13 @@ class TestUtilsFontmap(unittest.TestCase):
         self.assertEqual(font1.size, font6.size)
 
     def test_fontmap_duplicated_fontentry1(self):
-        _config = "[fontmap]\nsansserif: %s\nsansserif: %s\n" % \
-                  (self.fontpath[0], self.fontpath[1])
+        _config = f"[fontmap]\nsansserif: {self.fontpath[0]}\nsansserif: {self.fontpath[1]}\n"
         config = StringIO(_config)
         with self.assertRaises(configparser.DuplicateOptionError):
             FontMap(config)
 
     def test_fontmap_duplicated_fontentry2(self):
-        _config = "[fontmap]\nsansserif: %s\nsansserif-normal: %s\n" % \
-                  (self.fontpath[0], self.fontpath[1])
+        _config = f"[fontmap]\nsansserif: {self.fontpath[0]}\nsansserif-normal: {self.fontpath[1]}\n"
         config = StringIO(_config)
         fmap = FontMap(config)
 
@@ -233,8 +229,7 @@ class TestUtilsFontmap(unittest.TestCase):
         self.assertEqual(11, font1.size)
 
     def test_fontmap_with_capital_character(self):
-        _config = "[fontmap]\nCapitalCase-sansserif: %s\n" % \
-                  self.fontpath[0]
+        _config = f"[fontmap]\nCapitalCase-sansserif: {self.fontpath[0]}\n"
         config = StringIO(_config)
         fmap = FontMap(config)
 
@@ -247,7 +242,7 @@ class TestUtilsFontmap(unittest.TestCase):
 
     @capture_stderr
     def test_fontmap_with_nodefault_fontentry(self):
-        _config = "[fontmap]\nserif: %s\n" % self.fontpath[0]
+        _config = f"[fontmap]\nserif: {self.fontpath[0]}\n"
         config = StringIO(_config)
         fmap = FontMap(config)
 
@@ -280,7 +275,7 @@ class TestUtilsFontmap(unittest.TestCase):
         self.assertEqual(11, font1.size)
 
     def test_fontmap_switch_defaultfamily(self):
-        _config = "[fontmap]\nserif-bold: %s\n" % self.fontpath[0]
+        _config = f"[fontmap]\nserif-bold: {self.fontpath[0]}\n"
         config = StringIO(_config)
         fmap = FontMap(config)
 
@@ -322,8 +317,7 @@ class TestUtilsFontmap(unittest.TestCase):
     def test_fontmap_by_file(self):
         tmp = tempfile.mkstemp()
 
-        _config = "[fontmap]\nsansserif: %s\nsansserif-bold: %s\n" % \
-                  (self.fontpath[0], self.fontpath[1])
+        _config = f"[fontmap]\nsansserif: {self.fontpath[0]}\nsansserif-bold: {self.fontpath[1]}\n"
 
         fp = os.fdopen(tmp[0], 'wt')
         fp.write(_config)

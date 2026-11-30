@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,7 +41,7 @@ def expected_ink(string, size):
     return sum(1 for value in mask.convert('L').tobytes() if value)
 
 
-@pytest.mark.parametrize('string', ['ace gpq Hy', 'Top Bot', u'あ'])
+@pytest.mark.parametrize('string', ['ace gpq Hy', 'Top Bot', 'あ'])
 @pytest.mark.parametrize('size', [11, 30])
 def test_text_is_not_clipped(string, size):
     font = FontInfo('serif', FONT_PATH, size)

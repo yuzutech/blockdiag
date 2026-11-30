@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,9 +20,9 @@ from docutils import nodes
 from docutils.core import publish_doctree
 from docutils.parsers.rst import directives as docutils
 
+from blockdiag.utils.rst import directives
 from tests.test_generate_diagram import TESTDIR, get_fontpath
 from tests.utils import TemporaryDirectory, capture_stderr, with_pil
-from blockdiag.utils.rst import directives
 
 
 class TestRstDirectives(unittest.TestCase):

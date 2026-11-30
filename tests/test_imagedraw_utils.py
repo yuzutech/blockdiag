@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,8 +14,7 @@
 
 import unittest
 
-from blockdiag.imagedraw.utils import (hankaku_len, is_zenkaku, string_width,
-                                       textsize, zenkaku_len)
+from blockdiag.imagedraw.utils import hankaku_len, is_zenkaku, string_width, textsize, zenkaku_len
 
 
 class TestUtils(unittest.TestCase):

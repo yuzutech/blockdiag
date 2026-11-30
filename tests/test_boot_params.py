@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,15 +12,14 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import io
 import os
 import tempfile
 import unittest
 
 import blockdiag
 from blockdiag.command import BlockdiagOptions
-from tests.utils import with_pdf
 from blockdiag.utils.bootstrap import detectfont
+from tests.utils import with_pdf
 
 
 class TestBootParams(unittest.TestCase):
@@ -120,7 +118,7 @@ class TestBootParams(unittest.TestCase):
     def test_config_option_with_bom(self):
         try:
             tmp = tempfile.mkstemp()
-            fp = io.open(tmp[0], 'wt', encoding='utf-8-sig')
+            fp = open(tmp[0], 'w', encoding='utf-8-sig')
             fp.write("[blockdiag]\n")
             fp.close()
 
@@ -145,7 +143,7 @@ class TestBootParams(unittest.TestCase):
         try:
             tmp = tempfile.mkstemp()
             config = "[blockdiag]\nfontpath = /path/to/font\n"
-            io.open(tmp[0], 'wt', encoding='utf-8-sig').write(config)
+            open(tmp[0], 'w', encoding='utf-8-sig').write(config)
 
             options = self.parser.parse(['-c', tmp[1], 'input.diag'])
             self.assertEqual(options.font, ['/path/to/font'])

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +21,7 @@ CHAR_WIDTH = 14
 CHAR_HEIGHT = 10
 
 
-class Metrics(object):
+class Metrics:
     def textsize(self, text):
         length = len(text)
         return Size(CHAR_WIDTH * length, CHAR_HEIGHT)

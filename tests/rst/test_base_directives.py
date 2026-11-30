@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #  Copyright 2011 Takeshi KOMIYA
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import io
 import os
 import unittest
 
@@ -21,9 +19,9 @@ from docutils import nodes
 from docutils.core import publish_doctree
 from docutils.parsers.rst import directives as docutils
 
-from tests.utils import TemporaryDirectory, capture_stderr
 from blockdiag.utils.rst import directives
 from blockdiag.utils.rst.nodes import blockdiag as blockdiag_node
+from tests.utils import TemporaryDirectory, capture_stderr
 
 
 class TestRstDirectives(unittest.TestCase):
@@ -69,12 +67,12 @@ class TestRstDirectives(unittest.TestCase):
     def test_filename(self):
         dirname = os.path.dirname(__file__)
         filename = os.path.join(dirname, '../diagrams/node_attribute.diag')
-        text = ".. blockdiag:: %s" % filename
+        text = f".. blockdiag:: {filename}"
         doctree = publish_doctree(text)
 
         self.assertEqual(1, len(doctree))
         self.assertEqual(blockdiag_node, type(doctree[0]))
-        self.assertEqual(io.open(filename, encoding='utf-8-sig').read(),
+        self.assertEqual(open(filename, encoding='utf-8-sig').read(),
                          doctree[0]['code'])
         self.assertEqual(None, doctree[0]['alt'])
         self.assertEqual({}, doctree[0]['options'])
