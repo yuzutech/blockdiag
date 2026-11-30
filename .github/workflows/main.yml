@@ -48,6 +48,8 @@ jobs:
   # check that the current sources still compile with Nuitka and that the binary works,
   # using the same Dockerfile (its "source" stage is replaced with this checkout).
   native-image:
+    # the build takes several minutes: skip it on pushes to other branches, pull requests cover them
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
